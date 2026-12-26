@@ -615,5 +615,5 @@ s.innerHTML='<button class="navBtn'+(title.indexOf('Reporting & Analytics')===0?
 <style>.raSub{margin-left:10px!important;width:calc(100% - 10px)!important;font-size:12px!important;line-height:1.25;white-space:normal}.macBack{margin-right:4px}#pageTitle{flex:1 1 auto;min-width:0}.topbar{flex-wrap:wrap}</style>
 
 <script>/* Moved sales-analysis reports now sit under Reports in headings/breadcrumbs. */
-(function(){var prev=openMis;openMis=function(group,leaf){prev(group,leaf);if(group==='Sales Analysis'){var t=document.getElementById('pageTitle');if(t)t.textContent='Reports - '+leaf}}})();
+(function(){var prev=openMis;openMis=function(group,leaf){prev(group,leaf);if(group==='Sales Analysis'){var t=document.getElementById('pageTitle');if(t)t.textContent='Reports - '+leaf;document.querySelectorAll('#content h3').forEach(function(h){if(h.textContent.indexOf('Sales Analysis - ')===0)h.textContent='Reports - '+leaf})}}})();
 </script>
