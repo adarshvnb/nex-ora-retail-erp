@@ -87,3 +87,33 @@
   new MutationObserver(function () { apply(); })
     .observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 })();
+
+/* Light/Dark toggle: always switches body.dark, persists the choice and
+   marks the button so the current mode is visible. */
+(function () {
+  function sync() {
+    var dark = document.body.classList.contains('dark');
+    document.querySelectorAll('.sideFoot button').forEach(function (b) {
+      if (b.textContent.indexOf('Light / Dark') >= 0) {
+        b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        b.title = dark ? 'Dark mode on - click for light' : 'Light mode on - click for dark';
+      }
+    });
+  }
+  window.toggleTheme = function () {
+    var dark = document.body.classList.toggle('dark');
+    try { localStorage.setItem('nexora_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    sync();
+  };
+  function init() {
+    try {
+      var saved = localStorage.getItem('nexora_theme');
+      if (saved === 'dark') document.body.classList.add('dark');
+      if (saved === 'light') document.body.classList.remove('dark');
+    } catch (e) {}
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  new MutationObserver(sync).observe(document.documentElement, { childList: true, subtree: true });
+})();
