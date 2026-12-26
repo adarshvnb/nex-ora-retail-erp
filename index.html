@@ -719,3 +719,98 @@ window.iwItemsMode=function(){return mode};
 
 <style>#iw_items{appearance:none;-webkit-appearance:none;background-image:none}</style>
 <script>setInterval(function(){var i=document.getElementById('iw_item_code');if(i&&i.placeholder!=='Barcode / code')i.placeholder='Barcode / code';document.querySelectorAll('.iwSub').forEach(function(e){if(e.textContent.indexOf('Itemwise')>=0)e.textContent='Reporting & Analytics › Reports › Sales Analysis — choose filters, then Next or Preview'})},500)</script>
+
+<style>#nexImportBtn{width:100%}#nexImpOv{position:fixed;inset:0;background:rgba(4,18,40,.55);backdrop-filter:blur(8px);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}#nexImpOv.open{display:flex}.nexImpWin{width:min(560px,96vw);max-height:92vh;overflow:auto;border-radius:24px;padding:24px;background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(220,240,255,.85));color:#0B1F4B;box-shadow:0 30px 80px rgba(0,0,0,.4)}body.dark .nexImpWin{background:linear-gradient(160deg,rgba(30,48,80,.95),rgba(16,30,55,.95));color:#fff}.nexImpWin h3{margin:0 0 6px;font-size:20px}.nexImpWin p{font-size:13px;opacity:.8;line-height:1.5}.nexImpBar{height:12px;border-radius:999px;background:rgba(120,140,180,.25);overflow:hidden;margin:14px 0 8px}.nexImpBar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#00c2a8,#0a84ff);transition:width .25s}.nexImpRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.nexImpRow button,.nexImpWin label.file{padding:10px 16px;border-radius:12px;border:1px solid rgba(110,140,180,.4);background:rgba(255,255,255,.7);color:#0B1F4B;font-weight:700;cursor:pointer}.nexImpRow button.primary{background:linear-gradient(180deg,#2ea3ff,#0a6cff);color:#fff;border-color:#0a6cff}#nexImpStatus{font-size:13px;font-weight:650;min-height:20px}</style>
+<script>
+/* Excel import: Item Code, Item Name, Barcode, Cost, Unit, Category, Supplier, Brand.
+   Data stays in this browser (IndexedDB) - nothing is uploaded or stored in the repo. */
+(function(){
+'use strict';
+var imported=[],lists={brands:[],vendors:[],categories:[]};
+function $(id){return document.getElementById(id)}
+function uniqSorted(a){return Array.from(new Set(a.filter(Boolean))).sort(function(x,y){return x.localeCompare(y)})}
+/* ---------- IndexedDB ---------- */
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open('nexora-erp',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function idbSet(k,v){return idb().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}})})}
+function idbGet(k){return idb().then(function(db){return new Promise(function(res,rej){var q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})})}
+function idbDel(k){return idb().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('kv','readwrite');tx.objectStore('kv').delete(k);tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}})})}
+/* ---------- filter lists ---------- */
+function setOptions(id,items){var s=$(id);if(!s)return;var keep=s.value;s.innerHTML='';['All'].concat(items).forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;s.appendChild(o)});s.value=items.indexOf(keep)>=0?keep:'All'}
+function refreshFilters(){if(!imported.length)return;setOptions('iw_brand',lists.brands);setOptions('iw_vendor',lists.vendors);setOptions('iw_category',lists.categories);
+ var items=$('iw_items');if(items&&(!window.iwItemsMode||window.iwItemsMode()==='All'))setOptions('iw_items',imported.slice(0,500).map(function(p){return p.name}))}
+document.addEventListener('change',function(e){if(e.target&&['iw_department','iw_main_group','iw_sub_group'].indexOf(e.target.id)>=0)setTimeout(refreshFilters,50)});
+if(typeof openItemwise==='function'){var prevOpen=openItemwise;openItemwise=function(){prevOpen();setTimeout(refreshFilters,120)}}
+/* ---------- merge into products ---------- */
+function merge(list){for(var i=products.length-1;i>=0;i--)if(products[i].imported)products.splice(i,1);
+ imported=list||[];imported.forEach(function(p){products.push(p)});window.importedProducts=imported;
+ lists.brands=uniqSorted(imported.map(function(p){return p.brand}));lists.vendors=uniqSorted(imported.map(function(p){return p.supplier}));lists.categories=uniqSorted(imported.map(function(p){return p.category}));
+ window.importedLists=lists;refreshFilters();updateCount()}
+function updateCount(){var b=$('nexImportBtn');if(b)b.textContent='📥 Excel Import'+(imported.length?' ('+imported.length.toLocaleString('en-GB')+')':'');
+ var c=$('nexImpCount');if(c)c.textContent=imported.length?imported.length.toLocaleString('en-GB')+' imported items · '+lists.brands.length+' brands · '+lists.vendors.length+' suppliers · '+lists.categories.length+' categories (stored in this browser)':'No imported items yet.'}
+/* ---------- parsing ---------- */
+var ALIASES={code:['item code','itemcode','code','sku','item no','item number'],name:['item name','itemname','name','description','item description'],barcode:['barcode','ean','upc','bar code'],cost:['cost','cost price','unit cost','purchase price'],unit:['unit','uom','unit of measure'],category:['category','cat','group'],supplier:['supplier','vendor','supplier name'],brand:['brand','brand name','manufacturer']};
+function norm(s){return String(s==null?'':s).trim().toLowerCase().replace(/\s+/g,' ')}
+function mapHeader(row){var map={},cells=row.map(norm);Object.keys(ALIASES).forEach(function(k){for(var i=0;i<cells.length;i++)if(ALIASES[k].indexOf(cells[i])>=0){map[k]=i;break}});return map}
+function progress(pct,msg){var bar=$('nexImpFill'),st=$('nexImpStatus');if(bar)bar.style.width=Math.round(pct)+'%';if(st&&msg)st.textContent=msg}
+function matrixToProducts(matrix){return new Promise(function(resolve,reject){
+ var hi=-1,map=null;for(var r=0;r<Math.min(10,matrix.length);r++){var m=mapHeader(matrix[r]||[]);if(m.code!=null&&m.name!=null){hi=r;map=m;break}}
+ if(hi<0){reject(new Error('Header row not found. Expected columns: Item Code, Item Name, Barcode, Cost, Unit, Category, Supplier, Brand.'));return}
+ var rows=matrix.slice(hi+1),out=[],i=0;
+ function cell(row,k){return map[k]==null?'':String(row[map[k]]==null?'':row[map[k]]).trim()}
+ function chunk(){var end=Math.min(rows.length,i+2000);for(;i<end;i++){var row=rows[i];if(!row)continue;var code=cell(row,'code'),name=cell(row,'name');if(!code&&!name)continue;
+   var cat=cell(row,'category')||'Uncategorised',cost=parseFloat(cell(row,'cost').replace(/,/g,''))||0;
+   out.push({id:'imp-'+(code||i),sku:code||('IMP-'+i),code:code,name:name||code,barcode:cell(row,'barcode').replace(/\.0$/,''),cost:cost,price:cost,unit:cell(row,'unit'),category:cat,cat:cat,supplier:cell(row,'supplier'),vendor:cell(row,'supplier'),brand:cell(row,'brand'),mainGroup:'Imported',subGroup:cat,taxSub:cat,taxCat:cat,stock:0,reorder:0,imported:true})}
+  progress(10+70*(rows.length?i/rows.length:1),'Processing '+i.toLocaleString('en-GB')+' of '+rows.length.toLocaleString('en-GB')+' rows…');
+  if(i<rows.length)setTimeout(chunk,0);else resolve(out)}
+ chunk()})}
+function parseCsv(text){var rows=[],row=[],cur='',q=false;for(var i=0;i<text.length;i++){var c=text[i];
+ if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+ else if(c==='"')q=true;else if(c===','){row.push(cur);cur=''}
+ else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}else cur+=c}
+ if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+function loadSheetJs(){if(window.XLSX)return Promise.resolve();return new Promise(function(res,rej){var urls=['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'];var i=0;
+ function tryNext(){if(i>=urls.length){rej(new Error('Could not load the Excel reader. Check the internet connection.'));return}var s=document.createElement('script');s.src=urls[i++];s.onload=res;s.onerror=tryNext;document.head.appendChild(s)}tryNext()})}
+function workbookMatrix(buf){var wb=XLSX.read(buf,{type:'array'});var ws=wb.Sheets[wb.SheetNames[0]];return XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''})}
+function importMatrix(matrix,source){progress(8,'Reading '+source+'…');return matrixToProducts(matrix).then(function(list){
+ progress(85,'Saving '+list.length.toLocaleString('en-GB')+' items to this browser (IndexedDB)…');
+ return idbSet('importedProducts',list).then(function(){merge(list);progress(100,'✓ Imported '+list.length.toLocaleString('en-GB')+' items · '+lists.brands.length+' brands · '+lists.vendors.length+' suppliers · '+lists.categories.length+' categories. Open Inventory or Sales Analysis to use them.');return list})})}
+function handleFile(file){if(!file)return;progress(3,'Reading '+file.name+'…');
+ var done=function(e){progress(0,'✗ '+e.message)};
+ if(/\.csv$/i.test(file.name)){file.text().then(function(t){return importMatrix(parseCsv(t),file.name)}).catch(done);return}
+ loadSheetJs().then(function(){return file.arrayBuffer()}).then(function(buf){return importMatrix(workbookMatrix(buf),file.name)}).catch(done)}
+/* ---------- UI ---------- */
+function buildUi(){if($('nexImpOv'))return;var ov=document.createElement('div');ov.id='nexImpOv';
+ ov.innerHTML='<div class="nexImpWin" role="dialog" aria-label="Excel import"><h3>📥 Excel Import</h3>'
+ +'<p>Choose an Excel (.xlsx / .xls) or CSV file with columns:<br><b>Item Code · Item Name · Barcode · Cost · Unit · Category · Supplier · Brand</b></p>'
+ +'<p>Columns are matched automatically. Large files (17,000+ rows) are processed in chunks with progress. Items are saved in this browser only (IndexedDB) and added to Inventory; Brand, Vendor, Category and barcode search in Sales Analysis use the imported data.</p>'
+ +'<p id="nexImpCount"></p><div class="nexImpBar"><i id="nexImpFill"></i></div><div id="nexImpStatus">Choose a file to start.</div>'
+ +'<div class="nexImpRow"><label class="file">Choose Excel / CSV file<input id="nexImpFile" type="file" accept=".xlsx,.xls,.csv" hidden></label>'
+ +'<button id="nexImpTest" type="button">Run small self-test</button><button id="nexImpClear" type="button">Clear imported data</button><button id="nexImpClose" type="button" class="primary">Close</button></div></div>';
+ document.body.appendChild(ov);
+ $('nexImpFile').addEventListener('change',function(e){handleFile(e.target.files[0]);e.target.value='' });
+ $('nexImpClose').onclick=function(){ov.classList.remove('open')};
+ ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('open')});
+ $('nexImpClear').onclick=function(){idbDel('importedProducts').then(function(){merge([]);progress(0,'Imported data cleared from this browser.')})};
+ $('nexImpTest').onclick=selfTest;updateCount()}
+function selfTest(){progress(3,'Running self-test with a small sample workbook…');
+ var aoa=[['Item Code','Item Name','Barcode','Cost','Unit','Category','Supplier','Brand'],
+ ['TST-001','Test Basmati Rice 5kg','629999000001','18.50','PCS','Rice & Grains','Test Supplier LLC','TestBrand'],
+ ['TST-002','Test Sunflower Oil 1.5L','629999000002','9.75','PCS','Oils & Ghee','Test Supplier LLC','TestBrand'],
+ ['TST-003','Test Running Shoes','629999000003','85','PAIR','Sports Shoes','Demo Trading','DemoBrand']];
+ loadSheetJs().then(function(){var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'Items');
+  var buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});return importMatrix(workbookMatrix(buf),'self-test workbook')})
+ .then(function(){var st=$('nexImpStatus');if(st)st.textContent+=' Self-test passed — try Sales Analysis › Items Is › 629999000001, then Clear imported data.'})
+ .catch(function(e){progress(0,'✗ Self-test failed: '+e.message)})}
+function openImport(){buildUi();$('nexImpOv').classList.add('open');updateCount()}
+window.openExcelImport=openImport;window.__nexoraImportMatrix=importMatrix;
+function injectButtons(){buildUi();if(!$('nexImportBtn')){var logout=Array.from(document.querySelectorAll('button')).find(function(b){return b.textContent.trim()==='Logout'});
+  if(logout){var b=document.createElement('button');b.id='nexImportBtn';b.type='button';b.onclick=openImport;logout.parentNode.insertBefore(b,logout);updateCount()}}
+ var h=Array.from(document.querySelectorAll('h2,h3')).find(function(x){return x.textContent.trim()==='Inventory'});
+ if(h&&!$('nexImportBtnInv')){var b2=document.createElement('button');b2.id='nexImportBtnInv';b2.type='button';b2.textContent='📥 Excel Import';b2.onclick=openImport;h.parentNode.insertBefore(b2,h.nextSibling)}}
+setInterval(injectButtons,1200);injectButtons();
+/* cap very large tables so 17k rows stay responsive */
+setInterval(function(){document.querySelectorAll('tbody').forEach(function(tb){if(tb.rows.length>600&&!tb.dataset.capped){tb.dataset.capped=tb.rows.length;for(var i=500;i<tb.rows.length;i++)tb.rows[i].style.display='none'}})},1500);
+/* restore imported data */
+idbGet('importedProducts').then(function(list){if(list&&list.length)merge(list)}).catch(function(){});
+})();
+</script>
