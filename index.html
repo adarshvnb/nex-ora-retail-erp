@@ -340,5 +340,12 @@ body.dark .brand svg{border-radius:22%;padding:4px}
  });
 })();
 </script>
+<style>
+/* Brighter ribbon N in dark mode + MIS labels on narrow screens */
+body.dark .loginCard svg [fill="#0B1F4B"],body.dark .brand svg [fill="#0B1F4B"],body.dark .loginCard svg [fill="#0b1f4b"],body.dark .brand svg [fill="#0b1f4b"]{fill:#3570ff}
+body.dark .loginCard svg stop[stop-color="#0B1F4B"],body.dark .brand svg stop[stop-color="#0B1F4B"]{stop-color:#3570ff}
+body.dark .loginCard svg [fill="#00D6C6"],body.dark .brand svg [fill="#00D6C6"]{fill:#00f2df}
+@media(max-width:760px){.misSection .navBtn{font-size:11px;padding:8px 3px;text-align:center;white-space:normal;overflow-wrap:break-word;line-height:1.25}.misGroup,.misLeaf{margin-left:0;width:100%}.misChev{float:none}}
+</style>
 </body>
 </html>
