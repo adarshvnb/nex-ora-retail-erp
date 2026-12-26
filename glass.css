@@ -156,3 +156,20 @@ body.dark .iwWin input,body.dark .iwWin textarea{background:rgba(255,255,255,.16
 body.dark .iwWin select{background:rgba(255,255,255,.16)!important;color:#ffffff!important}
 .iwWin select option{background-color:#ffffff!important;color:#18222e!important}
 .muted,.small,small{color:var(--muted)}
+
+/* v6: unmistakable light vs dark. Light = bright cream/peach, dark text.
+   Dark = deep navy-brown, white text. Smooth transition on toggle. */
+body{--text:#14202c;--muted:#33414f;color:#14202c!important;
+  background:linear-gradient(125deg,#fff3df 0%,#ffd9ae 30%,#f9dcc0 52%,#c4e9df 80%,#a5dcd0 100%)!important;
+  transition:background .35s ease,color .35s ease}
+body.dark{--text:#ffffff;--muted:#d7e1ec;color:#ffffff!important;
+  background:linear-gradient(125deg,#241812 0%,#33200f 30%,#1d1830 58%,#0b2b2e 84%,#071d21 100%)!important}
+body::before{transition:opacity .35s ease}
+body.dark::before{opacity:.85}
+.navBtn,.ghost,button.ghost{color:#14202c!important}
+body.dark .navBtn,body.dark .ghost,body.dark button.ghost{color:#ffffff!important}
+.navBtn.active{color:#ffffff!important}
+body h1,body h2,body h3,body .brand,body .sideFoot,body label{color:#14202c}
+body.dark h1,body.dark h2,body.dark h3,body.dark .brand,body.dark .sideFoot,body.dark label{color:#ffffff}
+.sideFoot button[aria-pressed="true"]::after{content:" \2600"}
+.sideFoot button[aria-pressed="false"]::after{content:" \263E"}
