@@ -93,3 +93,44 @@ body.dark .loginCard{background:linear-gradient(150deg,rgba(34,46,64,.36),rgba(2
 .loginCard{background:linear-gradient(150deg,rgba(255,252,246,.38),rgba(255,244,228,.18))!important}
 #loginView .blurLogo{opacity:.85!important}
 body.dark .glass,body.dark .card,body.dark .sidebar,body.dark .topbar,body.dark .panel,body.dark .kpi{background:linear-gradient(150deg,rgba(34,46,64,.44),rgba(22,32,46,.28))!important}
+
+/* v4: much more transparent Glassy Dashboard style. Vivid gradient shows
+   through white glass panels at 0.18-0.28 opacity with strong blur. */
+body{background:linear-gradient(125deg,#ffd9a0 0%,#ffb37e 28%,#f7c8a9 48%,#a8ddd3 78%,#7fc9bd 100%)!important;background-attachment:fixed!important}
+body.dark{background:linear-gradient(125deg,#4a3220 0%,#5c3a26 30%,#3d3350 58%,#173f42 82%,#0f2e33 100%)!important;background-attachment:fixed!important}
+body::before{filter:blur(30px) saturate(1.6);opacity:1}
+body.dark::before{opacity:1}
+:root{--card:rgba(255,255,255,.22);--card2:rgba(255,255,255,.18);--glass:rgba(255,255,255,.18);--glass-strong:rgba(255,255,255,.28);--blur:blur(28px) saturate(1.9)}
+body.dark{--card:rgba(255,255,255,.16);--card2:rgba(255,255,255,.12);--glass:rgba(255,255,255,.14);--glass-strong:rgba(255,255,255,.22)}
+.glass,.card,.sidebar,.topbar,.loginCard,.prod,.stat,.panel,.box,.tile,.kpi,.sheet,.drawer,.menu,.dropdown,.popover,.toast,.alert,.notice,.raCard,.iwCard{
+  background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.18))!important;
+  -webkit-backdrop-filter:blur(28px) saturate(1.9)!important;backdrop-filter:blur(28px) saturate(1.9)!important;
+  border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:0 20px 50px rgba(90,50,20,.18),inset 0 1px 0 rgba(255,255,255,.65)!important}
+body.dark .glass,body.dark .card,body.dark .sidebar,body.dark .topbar,body.dark .loginCard,body.dark .prod,body.dark .panel,body.dark .kpi,body.dark .raCard,body.dark .iwCard{
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.12))!important;
+  border-color:rgba(255,255,255,.35)!important}
+.sidebar{background:linear-gradient(170deg,rgba(255,255,255,.26),rgba(255,255,255,.16))!important}
+body.dark .sidebar{background:linear-gradient(170deg,rgba(255,255,255,.18),rgba(255,255,255,.10))!important}
+input,select,textarea{background:rgba(255,255,255,.24)!important}
+body.dark input,body.dark select,body.dark textarea{background:rgba(255,255,255,.14)!important}
+button.ghost,.ghost,.navBtn{background:rgba(255,255,255,.20)!important}
+body.dark button.ghost,body.dark .ghost,body.dark .navBtn{background:rgba(255,255,255,.12)!important}
+/* Tagline hidden everywhere, whatever element renders it. */
+.tag,.brand small,.loginCard .tag{display:none!important}
+/* Reporting submenu: macOS spring collapse/expand. */
+.raSubWrap{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top center;
+  transition:grid-template-rows .45s cubic-bezier(.32,1.35,.45,1),opacity .32s ease,transform .45s cubic-bezier(.32,1.35,.45,1)}
+.raSubWrap.raOpen{grid-template-rows:1fr;opacity:1;transform:none}
+.raSubInner{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:2px}
+.raChevron{margin-left:auto;transition:transform .4s cubic-bezier(.32,1.35,.45,1);opacity:.75}
+.misSection.raOpen .raChevron{transform:rotate(90deg)}
+/* Dashboard: only the large centred glassy logo and name. */
+.dashboardSplash > *:not(#nexSplash){display:none!important}
+#nexSplash{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 150px);padding:24px}
+.nexSplashCard{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 72px;border-radius:36px;text-align:center;
+  background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.16))!important;
+  -webkit-backdrop-filter:blur(30px) saturate(1.9);backdrop-filter:blur(30px) saturate(1.9);
+  border:1px solid rgba(255,255,255,.55);box-shadow:0 30px 70px rgba(90,50,20,.22),inset 0 1px 0 rgba(255,255,255,.7)}
+.nexSplashCard svg{width:min(46vw,220px);height:auto;filter:drop-shadow(0 14px 34px rgba(255,150,60,.55))}
+.nexSplashName{font-size:clamp(38px,7vw,64px);font-weight:800;letter-spacing:.14em;color:var(--text)}
