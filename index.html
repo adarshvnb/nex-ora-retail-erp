@@ -430,7 +430,7 @@ function field(f,i){var id='iw_'+slug(f[0]);var opts='<option>All</option>'+f[1]
 var ov=document.createElement('div');ov.className='iwOverlay';ov.id='iwOverlay';
 ov.innerHTML='<div class="iwWin" role="dialog" aria-modal="true" aria-label="Itemwise sales analysis">'
 +'<div class="iwBar"><div class="iwLights"><button class="iwLight iwRed" id="iwClose" title="Close" aria-label="Close"></button><button class="iwLight iwYellow" id="iwMin" title="Minimise" aria-label="Minimise"></button><button class="iwLight iwGreen" id="iwMax" title="Maximise" aria-label="Maximise"></button></div>'
-+'<div><div class="iwTitle">Itemwise</div><div class="iwSub">Reporting & Analytics &rsaquo; Sales Analysis &rsaquo; Itemwise &mdash; choose filters, then Next or Preview</div></div></div>'
++'<div><div class="iwTitle">Itemwise</div><div class="iwSub">Reporting & Analytics &rsaquo; Reports &rsaquo; Itemwise &mdash; choose filters, then Next or Preview</div></div></div>'
 +'<div class="iwBody"><div id="iwFilters"><div class="iwGrid"><div class="iwCol"><h4>Selection</h4>'
 +'<div class="iwField"><label for="iwDateMode">Date</label><div class="iwDates"><select id="iwDateMode"><option>All</option><option>Custom</option></select><input type="date" id="iwFrom" value="2026-12-01" disabled aria-label="From date"><input type="date" id="iwTo" value="2026-12-26" disabled aria-label="To date"></div></div>'
 +L.map(field).join('')+'</div><div class="iwCol"><h4>Analysis</h4>'+R.map(function(f,i){return field(f,i+L.length)}).join('')+'</div></div>'
