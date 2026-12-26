@@ -574,7 +574,7 @@ function goSegment(seg){suppress=true;
  else if(typeof openModule==='function'){openModule(seg)}
  setTimeout(function(){suppress=false;sync(true)},350)}
 function reopen(title){var s=segs(title);suppress=true;
- if(s[0]==='Reporting & Analytics'&&s.length===1)openReporting();
+ if(SECTIONS.indexOf(s[0])>=0&&s.length>=2){if(s[1]==='Itemwise'){openReporting('Sales Analysis');openItemwise()}else openMis(s[0],s[1])}  else if(s[0]==='Reporting & Analytics'&&s.length===1)openReporting();
  else if(s[0]==='Reporting & Analytics'&&s.length>=3){if(s[2]==='Itemwise'){openReporting();openItemwise()}else openMis(s[1],s[2])}
  else if(s[0]==='Reporting & Analytics'&&s.length===2){openReporting(s[1])}
  else if(typeof openModule==='function')openModule(s[0]);
