@@ -524,3 +524,31 @@ return '<div class="panel glass" style="margin-top:0"><h3>Inventory list</h3>'
 /* Reporting & Analytics Category analysis: aggregate by Main Group > Sub Group. */
 function misCats(){var by={};products.forEach(function(p){var key=(p.mainGroup||'Uncategorised')+' \u203a '+(p.subGroup||p.cat);var c=by[key]||(by[key]={cat:key,main:p.mainGroup||'',sub:p.subGroup||p.cat,qty:0,sales:0,profit:0,stock:0,value:0,skus:0});var q=Math.max(5,Math.round(p.stock*0.6));c.qty+=q;c.sales+=q*p.price;c.profit+=q*(p.price-p.cost);c.stock+=p.stock;c.value+=p.stock*p.cost;c.skus++});return Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return b.sales-a.sales})}
 </script>
+
+<style>
+.raWrap{animation:raFade .5s ease both}.raHead{margin:2px 0 6px}.raHead h2{font-size:30px;margin:0;letter-spacing:-.5px}.raHead p{color:var(--muted);margin:6px 0 0}
+.raSection{margin-top:26px}.raSection>h3{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:#00a99b;margin:0 0 12px}
+.raGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.raCard{position:relative;text-align:left;height:auto;padding:20px;border-radius:24px;color:var(--text);overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.18) 55%,rgba(0,214,198,.16));border:1px solid rgba(255,255,255,.65);box-shadow:0 12px 32px rgba(11,31,75,.16),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(255,255,255,.25);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);opacity:0;transform:translateY(26px) scale(.94);animation:raSpring .75s cubic-bezier(.22,1.35,.36,1) forwards;animation-delay:calc(var(--d)*55ms);transition:transform .35s cubic-bezier(.22,1.35,.36,1),box-shadow .35s ease}
+body.dark .raCard{background:linear-gradient(145deg,rgba(70,110,190,.38),rgba(18,35,78,.32) 55%,rgba(0,214,198,.14));border-color:rgba(170,200,255,.35);box-shadow:0 12px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25)}
+.raCard:before{content:'';position:absolute;inset:0;background:radial-gradient(420px 160px at 15% -10%,rgba(255,255,255,.75),transparent 60%);pointer-events:none}
+.raCard:hover{transform:translateY(-6px) scale(1.025);box-shadow:0 22px 44px rgba(11,31,75,.24),inset 0 1px 0 rgba(255,255,255,.9)}
+.raCard:active{transform:translateY(-2px) scale(.985)}.raCard:focus-visible{outline:3px solid rgba(0,214,198,.7);outline-offset:3px}
+.raIcon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;font-size:23px;border-radius:15px;margin-bottom:13px;background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,255,255,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px rgba(11,31,75,.14)}
+.raCard b{display:block;font-size:17px;margin-bottom:5px}.raCard span{display:block;color:var(--muted);font-size:13px;font-weight:500;line-height:1.45}.raArrow{position:absolute;top:18px;right:18px;color:#00a99b;font-size:17px}
+@keyframes raSpring{to{opacity:1;transform:translateY(0) scale(1)}}@keyframes raFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.raCard,.raWrap{animation:none;opacity:1;transform:none;transition:none}}
+</style>
+<script>
+/* Reporting & Analytics: macOS-style animated card-grid landing page. */
+var REPORTING_SECTIONS=[
+['Dashboards',[['Management','Sales, profit and stock','🧭'],['Branch','Sales vs target','🏬'],['Department','Section performance','🗂️']]],
+['Reports',[['Daily Summary','Day-end totals','🌅'],['Exception','Unusual activity','⚠️'],['Audit','User changes','🕵️']]],
+['Sales Analysis',[['Itemwise','Best and worst sellers','🏆'],['Category','Group comparison','🧺'],['Branch','Store comparison','🏪'],['Hourly','Peak hours','🕐'],['Margin','Profit on sales','💹']]],
+['Stock Analysis',[['Ageing','Days in stock','⏳'],['Fast/Slow Moving','Reorder or clear','🐇'],['Shrinkage','Loss and damage','📉']]],
+['POS',[['Collection','Cash and card totals','💳'],['Cashier','Short or excess','🧑‍💼'],['Counter','Counter sales','🛎️']]]];
+function openReporting(){try{currentModule='Reporting & Analytics'}catch(e){}var t=document.getElementById('pageTitle');if(t)t.textContent='Reporting & Analytics';if(typeof renderNav==='function')renderNav();var d=0;
+document.getElementById('content').innerHTML='<div class="raWrap"><div class="raHead"><h2>Reporting &amp; Analytics</h2><p>Choose a report — dashboards, sales and stock analysis, and POS summaries.</p></div>'
++REPORTING_SECTIONS.map(function(sec){return '<section class="raSection"><h3>'+sec[0]+'</h3><div class="raGrid">'+sec[1].map(function(c){var click=c[0]==='Itemwise'?'openItemwise()':"openMis('"+sec[0]+"','"+c[0]+"')";return '<button type="button" class="raCard" style="--d:'+(d++)+'" onclick="'+click+'"><span class="raArrow">›</span><span class="raIcon">'+c[2]+'</span><b>'+c[0]+'</b><span>'+c[1]+'</span></button>'}).join('')+'</div></section>'}).join('')+'</div>';window.scrollTo(0,0)}
+(function(){var prev=renderNav;renderNav=function(){prev();var s=document.querySelector('.misSection');if(s)s.innerHTML='<button class="navBtn'+(typeof currentModule!=='undefined'&&currentModule==='Reporting & Analytics'?' active':'')+'" onclick="openReporting()">📊 Reporting &amp; Analytics</button>'};renderNav()})();
+</script>
