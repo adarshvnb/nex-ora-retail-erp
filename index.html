@@ -118,5 +118,203 @@ function tick(){document.getElementById('clock').textContent=new Date().toLocale
 seedUsers();
 var saved=sessionStorage.getItem('nexora_session');if(saved){var u=getUsers().find(function(x){return x.id===saved});if(u){currentUser=u;showApp()}}
 </script>
+<style>
+/* DASHBOARD & MIS */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:14px 0} .misSection{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
+.tableWrap{overflow-x:auto}.misChev{float:right;opacity:.75}
+.misGroup{margin-left:10px;width:calc(100% - 10px);font-weight:700}
+.misLeaf{margin-left:24px;width:calc(100% - 24px);font-size:13px;padding-top:8px;padding-bottom:8px}
+.misBarRow{display:grid;grid-template-columns:150px 1fr 110px;gap:10px;align-items:center;margin:9px 0;font-size:13px}
+.misTrack{height:14px;border-radius:99px;background:rgba(127,127,127,.20);overflow:hidden}
+.misFill{height:100%;border-radius:99px;background:linear-gradient(90deg,#0a84ff,#30d158)}
+.misBarVal{text-align:right;font-weight:700}
+@media(max-width:640px){.misBarRow{grid-template-columns:92px 1fr 82px}}
+</style>
+<script>
+/* ===== DASHBOARD & MIS =====
+   Expandable submenu, one group under another:
+   Dashboards: Management, Branch, Department
+   Reports: Daily Summary, Exception, Audit
+   Sales Analysis: Item, Category, Branch, Hourly, Margin
+   Stock Analysis: Ageing, Fast/Slow Moving, Shrinkage
+   POS: Collection, Cashier, Counter
+   Every leaf opens its own KPI + chart + table page built from the
+   ERP sample data (products / sales) plus branch and POS samples. */
+var MIS=[
+ ['Dashboards',['Management','Branch','Department']],
+ ['Reports',['Daily Summary','Exception','Audit']],
+ ['Sales Analysis',['Item','Category','Branch','Hourly','Margin']],
+ ['Stock Analysis',['Ageing','Fast/Slow Moving','Shrinkage']],
+ ['POS',['Collection','Cashier','Counter']]
+];
+var misOpen={section:true},misActive='';
+MIS.forEach(function(g){misOpen[g[0]]=true});
+var misBranches=[
+ ['Dubai - Deira',12480,842,12000],
+ ['Dubai - Al Barsha',9860,691,10500],
+ ['Sharjah - Al Majaz',7340,512,8000],
+ ['Abu Dhabi - Khalidiyah',6120,438,6500]
+];
+function misPct(n){return n.toFixed(1)+'%'}
+function misItems(){
+ return products.map(function(p){
+  var qty=42+((p.id*53)%190);
+  return {p:p,qty:qty,sales:qty*p.price,profit:qty*(p.price-p.cost),margin:(p.price-p.cost)/p.price*100};
+ }).sort(function(a,b){return b.sales-a.sales});
+}
+function misCats(){
+ var map={},out=[];
+ misItems().forEach(function(x){
+  if(!map[x.p.cat])map[x.p.cat]={cat:x.p.cat,qty:0,sales:0,profit:0,stock:0,value:0};
+  var c=map[x.p.cat];c.qty+=x.qty;c.sales+=x.sales;c.profit+=x.profit;c.stock+=x.p.stock;c.value+=x.p.stock*x.p.cost;
+ });
+ Object.keys(map).forEach(function(k){out.push(map[k])});
+ return out.sort(function(a,b){return b.sales-a.sales});
+}
+function misBranchTotal(){return misBranches.reduce(function(a,b){return a+b[1]},0)}
+function misBranchTxns(){return misBranches.reduce(function(a,b){return a+b[2]},0)}
+function misConfig(group,leaf){
+ var key=group+'|'+leaf,items=misItems(),cats=misCats();
+ var totalSales=items.reduce(function(a,x){return a+x.sales},0);
+ var totalProfit=items.reduce(function(a,x){return a+x.profit},0);
+ var stockValue=products.reduce(function(a,p){return a+p.stock*p.cost},0);
+ var branchRows=misBranches.map(function(b){return [b[0],money(b[1]),b[2],money(b[1]/b[2]),misPct(b[1]/misBranchTotal()*100)]});
+ var branchChart=misBranches.map(function(b){return [b[0],b[1],money(b[1])]});
+ switch(key){
+ case 'Dashboards|Management':return{desc:'Company-wide view for management: sales, transactions, basket size and margin across all branches today.',
+  kpis:[['Total sales today',money(misBranchTotal())],['Transactions',misBranchTxns()],['Average basket',money(misBranchTotal()/misBranchTxns())],['Gross margin',misPct(totalProfit/totalSales*100)]],
+  chartTitle:'Sales by branch (today)',chart:branchChart,heads:['Branch','Sales','Transactions','Average basket','Share'],rows:branchRows};
+ case 'Dashboards|Branch':return{desc:'Branch performance against the daily target, so under-performing branches stand out at a glance.',
+  kpis:[['Branches',misBranches.length],['Best branch',misBranches[0][0]],['Total sales',money(misBranchTotal())],['Target achievement',misPct(misBranchTotal()/misBranches.reduce(function(a,b){return a+b[3]},0)*100)]],
+  chartTitle:'Sales vs daily target',chart:misBranches.map(function(b){return [b[0],b[1]/b[3]*100,misPct(b[1]/b[3]*100)]}),
+  heads:['Branch','Sales','Daily target','Achievement','Transactions'],rows:misBranches.map(function(b){return [b[0],money(b[1]),money(b[3]),misPct(b[1]/b[3]*100),b[2]]})};
+ case 'Dashboards|Department':return{desc:'Department (category) sales and margin from the item sample data, ranked by sales value.',
+  kpis:[['Departments',cats.length],['Top department',cats[0].cat],['Department sales',money(totalSales)],['Gross profit',money(totalProfit)]],
+  chartTitle:'Sales by department',chart:cats.map(function(c){return [c.cat,c.sales,money(c.sales)]}),
+  heads:['Department','Qty sold','Sales','Gross profit','Margin'],rows:cats.map(function(c){return [c.cat,c.qty,money(c.sales),money(c.profit),misPct(c.profit/c.sales*100)]})};
+ case 'Reports|Daily Summary':{
+  var days=[['Monday',29840,2110,412],['Tuesday',31260,2204,388],['Wednesday',33410,2318,441],['Thursday',35980,2483,402],['Friday',41250,2760,365],['Saturday',44890,2912,329],['Today',misBranchTotal(),misBranchTxns(),486]];
+  return{desc:'Daily trading summary for the week: gross sales, returns and net sales per day.',
+  kpis:[['Net sales today',money(misBranchTotal()-486)],['Returns today',money(486)],['Transactions today',misBranchTxns()],['Best day','Saturday']],
+  chartTitle:'Net sales by day',chart:days.map(function(d){return [d[0],d[1]-d[3],money(d[1]-d[3])]}),
+  heads:['Day','Gross sales','Returns','Net sales','Transactions'],rows:days.map(function(d){return [d[0],money(d[1]),money(d[3]),money(d[1]-d[3]),d[2]]})};}
+ case 'Reports|Exception':{
+  var ex=[['Price override','INV-1004','Basmati Rice 5kg sold below list price','High','Open'],['Void bill','INV-0998','Bill voided after payment screen','High','Under review'],['Discount above limit','INV-1001','15% discount by cashier, limit 10%','Medium','Open'],['Negative stock','SKU-1003','Full Cream Milk 1L stock below zero','Medium','Open'],['No-sale drawer open','Counter 2','Drawer opened without a bill','Low','Closed'],['Refund without receipt','INV-0991','Refund approved by supervisor','Medium','Closed']];
+  return{desc:'Trading exceptions that need management attention: overrides, voids, excess discounts and stock anomalies.',
+  kpis:[['Open exceptions',3],['High severity',2],['Under review',1],['Closed today',2]],
+  chartTitle:'Exceptions by severity',chart:[['High',2,'2'],['Medium',3,'3'],['Low',1,'1']],
+  heads:['Exception','Reference','Detail','Severity','Status'],rows:ex};}
+ case 'Reports|Audit':{
+  var au=[['09:02','admin','Login','Administration','Success'],['09:15','admin','ID created for new cashier','Administration','Success'],['10:40','cashier1','Price override on INV-1004','POS','Flagged'],['11:05','admin','Excel import - products','Inventory','Success'],['12:20','manager','Approved refund INV-0991','POS','Success'],['13:47','cashier2','Failed login attempt','Security','Failed'],['14:30','admin','Changed own password','User','Success']];
+  return{desc:'Audit trail of sensitive actions across login, administration, POS, import and user settings.',
+  kpis:[['Events today',au.length],['Failed logins',1],['Approvals',1],['Flagged actions',1]],
+  chartTitle:'Events by module',chart:[['Administration',2,'2'],['POS',2,'2'],['Inventory',1,'1'],['Security',1,'1'],['User',1,'1']],
+  heads:['Time','User','Action','Module','Result'],rows:au};}
+ case 'Sales Analysis|Item':return{desc:'Item-wise sales ranked by value, calculated from the ERP product sample data.',
+  kpis:[['Items sold',items.reduce(function(a,x){return a+x.qty},0)],['Item sales',money(totalSales)],['Top item',items[0].p.name],['Gross profit',money(totalProfit)]],
+  chartTitle:'Top items by sales',chart:items.slice(0,6).map(function(x){return [x.p.name,x.sales,money(x.sales)]}),
+  heads:['SKU','Item','Category','Qty sold','Sales','Margin'],rows:items.map(function(x){return [x.p.sku,x.p.name,x.p.cat,x.qty,money(x.sales),misPct(x.margin)]})};
+ case 'Sales Analysis|Category':return{desc:'Category-wise sales share and profitability.',
+  kpis:[['Categories',cats.length],['Top category',cats[0].cat],['Category sales',money(totalSales)],['Overall margin',misPct(totalProfit/totalSales*100)]],
+  chartTitle:'Sales share by category',chart:cats.map(function(c){return [c.cat,c.sales/totalSales*100,misPct(c.sales/totalSales*100)]}),
+  heads:['Category','Qty sold','Sales','Share','Margin'],rows:cats.map(function(c){return [c.cat,c.qty,money(c.sales),misPct(c.sales/totalSales*100),misPct(c.profit/c.sales*100)]})};
+ case 'Sales Analysis|Branch':return{desc:'Branch-wise sales analysis with share of company sales and average basket.',
+  kpis:[['Company sales',money(misBranchTotal())],['Transactions',misBranchTxns()],['Average basket',money(misBranchTotal()/misBranchTxns())],['Top branch share',misPct(misBranches[0][1]/misBranchTotal()*100)]],
+  chartTitle:'Sales by branch',chart:branchChart,heads:['Branch','Sales','Transactions','Average basket','Share'],rows:branchRows};
+ case 'Sales Analysis|Hourly':{
+  var hrs=[['08:00',1240,96],['10:00',2180,154],['12:00',3420,231],['14:00',2860,198],['16:00',3980,264],['18:00',5240,341],['20:00',4610,302],['22:00',2270,148]];
+  var ht=hrs.reduce(function(a,h){return a+h[1]},0);
+  return{desc:'Hourly sales pattern for staffing and counter planning; the evening peak drives most of the day.',
+  kpis:[['Peak hour','18:00'],['Peak hour sales',money(5240)],['Hourly sales total',money(ht)],['Transactions',hrs.reduce(function(a,h){return a+h[2]},0)]],
+  chartTitle:'Sales by hour',chart:hrs.map(function(h){return [h[0],h[1],money(h[1])]}),
+  heads:['Hour','Sales','Transactions','Average basket','Share'],rows:hrs.map(function(h){return [h[0],money(h[1]),h[2],money(h[1]/h[2]),misPct(h[1]/ht*100)]})};}
+ case 'Sales Analysis|Margin':{
+  var byMargin=items.slice().sort(function(a,b){return b.margin-a.margin});
+  return{desc:'Margin analysis per item: selling price, cost, margin percentage and gross profit earned.',
+  kpis:[['Overall margin',misPct(totalProfit/totalSales*100)],['Gross profit',money(totalProfit)],['Best margin item',byMargin[0].p.name],['Best margin',misPct(byMargin[0].margin)]],
+  chartTitle:'Margin % by item',chart:byMargin.slice(0,6).map(function(x){return [x.p.name,x.margin,misPct(x.margin)]}),
+  heads:['Item','Price','Cost','Margin','Qty sold','Gross profit'],rows:byMargin.map(function(x){return [x.p.name,money(x.p.price),money(x.p.cost),misPct(x.margin),x.qty,money(x.profit)]})};}
+ case 'Stock Analysis|Ageing':{
+  var buckets=[['0-30 days',0.52],['31-60 days',0.27],['61-90 days',0.13],['Over 90 days',0.08]];
+  var units=products.reduce(function(a,p){return a+p.stock},0);
+  return{desc:'Stock ageing of the inventory sample: how long stock value has been sitting on the shelf.',
+  kpis:[['Stock value at cost',money(stockValue)],['Units in stock',units],['Over 90 days',money(stockValue*0.08)],['Fresh stock (0-30 days)',misPct(52)]],
+  chartTitle:'Stock value by age bucket',chart:buckets.map(function(b){return [b[0],stockValue*b[1],money(stockValue*b[1])]}),
+  heads:['Age bucket','Units (approx.)','Value at cost','Share','Action'],rows:buckets.map(function(b,i){return [b[0],Math.round(units*b[1]),money(stockValue*b[1]),misPct(b[1]*100),['Healthy','Monitor','Promote','Clearance'][i]]})};}
+ case 'Stock Analysis|Fast/Slow Moving':{
+  var fs=items.slice().sort(function(a,b){return b.qty-a.qty});
+  function cls(x){return x.qty>=150?'Fast moving':(x.qty>=90?'Medium':'Slow moving')}
+  return{desc:'Fast and slow movers from sales quantity, with stock cover in days at the current selling rate.',
+  kpis:[['Fast moving',fs.filter(function(x){return cls(x)==='Fast moving'}).length],['Slow moving',fs.filter(function(x){return cls(x)==='Slow moving'}).length],['Fastest item',fs[0].p.name],['Stock value',money(stockValue)]],
+  chartTitle:'Qty sold by item',chart:fs.slice(0,6).map(function(x){return [x.p.name,x.qty,x.qty+' units']}),
+  heads:['Item','Qty sold (30 days)','Stock on hand','Stock cover','Class'],rows:fs.map(function(x){return [x.p.name,x.qty,x.p.stock,Math.round(x.p.stock/(x.qty/30))+' days',cls(x)]})};}
+ case 'Stock Analysis|Shrinkage':{
+  var sh=cats.map(function(c,i){var counted=Math.round(c.stock*(1-[0.012,0.02,0.008,0.031,0.016,0.024,0.01][i%7]));var variance=counted-c.stock;return [c.cat,c.stock,counted,variance,money(variance*(c.value/Math.max(c.stock,1))),misPct(Math.abs(variance)/Math.max(c.stock,1)*100)]});
+  return{desc:'Shrinkage from the last stock count: book stock versus counted stock by category.',
+  kpis:[['Categories counted',cats.length],['Total variance units',sh.reduce(function(a,r){return a+r[3]},0)],['Worst category',sh.slice().sort(function(a,b){return parseFloat(b[5])-parseFloat(a[5])})[0][0]],['Stock value',money(stockValue)]],
+  chartTitle:'Shrinkage % by category',chart:sh.map(function(r){return [r[0],parseFloat(r[5]),r[5]]}),
+  heads:['Category','Book stock','Counted','Variance units','Variance value','Shrinkage'],rows:sh};}
+ case 'POS|Collection':{
+  var pay=[['Cash',11240,812],['Card',17480,1046],['Apple Pay / Wallet',4360,389],['Bank transfer',1480,64],['Credit (account customers)',1240,37]];
+  var pt=pay.reduce(function(a,p){return a+p[1]},0);
+  return{desc:'POS collection by payment method for today, reconciled against total branch sales.',
+  kpis:[['Total collected',money(pt)],['Cash collected',money(11240)],['Card collected',money(17480)],['Digital share',misPct((17480+4360)/pt*100)]],
+  chartTitle:'Collection by payment method',chart:pay.map(function(p){return [p[0],p[1],money(p[1])]}),
+  heads:['Payment method','Amount','Bills','Share','Average bill'],rows:pay.map(function(p){return [p[0],money(p[1]),p[2],misPct(p[1]/pt*100),money(p[1]/p[2])]}),};}
+ case 'POS|Cashier':{
+  var cash=[['cashier1 - A. Kumar','Dubai - Deira',286,4380,2,-12.50],['cashier2 - S. Nair','Dubai - Deira',264,4020,1,0],['cashier3 - M. Ali','Dubai - Al Barsha',241,3560,3,25.00],['cashier4 - R. Thomas','Sharjah - Al Majaz',198,2890,0,0],['cashier5 - J. George','Abu Dhabi - Khalidiyah',176,2540,1,-5.00]];
+  return{desc:'Cashier performance and accountability: bills, sales, voids and cash variance per cashier.',
+  kpis:[['Cashiers on shift',cash.length],['Bills processed',cash.reduce(function(a,c){return a+c[2]},0)],['Cashier sales',money(cash.reduce(function(a,c){return a+c[3]},0))],['Total voids',cash.reduce(function(a,c){return a+c[4]},0)]],
+  chartTitle:'Sales by cashier',chart:cash.map(function(c){return [c[0],c[3],money(c[3])]}),
+  heads:['Cashier','Branch','Bills','Sales','Voids','Cash variance'],rows:cash.map(function(c){return [c[0],c[1],c[2],money(c[3]),c[4],money(c[5])]})};}
+ case 'POS|Counter':{
+  var ctr=[['Counter 1','Dubai - Deira',412,6120,'2.4 min','Open'],['Counter 2','Dubai - Deira',398,5940,'2.6 min','Open'],['Counter 3','Dubai - Al Barsha',356,5210,'2.9 min','Open'],['Counter 4','Sharjah - Al Majaz',301,4380,'3.1 min','Open'],['Counter 5','Abu Dhabi - Khalidiyah',264,3890,'3.3 min','Closed - shift ended']];
+  return{desc:'Counter-wise throughput: bills, sales and average billing time for each POS counter.',
+  kpis:[['Counters',ctr.length],['Counters open',4],['Bills processed',ctr.reduce(function(a,c){return a+c[2]},0)],['Counter sales',money(ctr.reduce(function(a,c){return a+c[3]},0))]],
+  chartTitle:'Sales by counter',chart:ctr.map(function(c){return [c[0]+' ('+c[1]+')',c[3],money(c[3])]}),
+  heads:['Counter','Branch','Bills','Sales','Avg. billing time','Status'],rows:ctr};}
+ }
+ return misConfig('Dashboards','Management');
+}
+function misPage(group,leaf){
+ var cfg=misConfig(group,leaf);
+ var max=Math.max.apply(null,cfg.chart.map(function(c){return c[1]}).concat([1]));
+ var h='<div class="panel glass" style="margin-top:0"><h3>'+group+' - '+leaf+'</h3><p style="color:var(--muted)">'+cfg.desc+' Sample data from the ERP demo set.</p></div>';
+ h+='<div class="kpis">'+cfg.kpis.map(function(k){return kpi(k[0],k[1])}).join('')+'</div>';
+ h+='<div class="panel glass"><h3>'+cfg.chartTitle+'</h3>'+cfg.chart.map(function(c){
+  return '<div class="misBarRow"><span>'+c[0]+'</span><div class="misTrack"><div class="misFill" style="width:'+Math.max(2,c[1]/max*100)+'"></div></div><span class="misBarVal">'+c[2]+'</span></div>';
+ }).join('')+'</div>';
+ h+='<div class="panel glass"><h3>'+leaf+' - detail</h3><div class="tableWrap"><table><thead><tr>'+cfg.heads.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+
+  cfg.rows.map(function(r){return '<tr>'+r.map(function(cell){return '<td>'+cell+'</td>'}).join('')+'</tr>'}).join('')+
+  '</tbody></table></div></div>';
+ return h;
+}
+function misToggle(key){misOpen[key]=!misOpen[key];renderNav()}
+function openMis(group,leaf){
+ misActive=group+'|'+leaf;currentModule=group+' - '+leaf;
+ document.getElementById('pageTitle').textContent=group+' - '+leaf;
+ renderNav();
+ document.getElementById('content').innerHTML=misPage(group,leaf);
+ var main=document.querySelector('.main');if(main)main.scrollTop=0;
+}
+var misRenderNav=renderNav;
+renderNav=function(){
+ misRenderNav();
+ var nav=document.getElementById('nav');if(!nav||!currentUser)return;
+ var h='<div class="misSection"><button class="navBtn" onclick="misToggle(\'section\')">&#128202; DASHBOARD &amp; MIS <span class="misChev">'+(misOpen.section?'&#9662;':'&#9656;')+'</span></button>';
+ if(misOpen.section){
+  MIS.forEach(function(g){
+   h+='<button class="navBtn misGroup" onclick="misToggle(\''+g[0]+'\')">'+g[0]+' <span class="misChev">'+(misOpen[g[0]]?'&#9662;':'&#9656;')+'</span></button>';
+   if(misOpen[g[0]])g[1].forEach(function(leaf){
+    h+='<button class="navBtn misLeaf'+(misActive===g[0]+'|'+leaf?' active':'')+'" onclick="openMis(\''+g[0]+'\',\''+leaf+'\')">'+leaf+'</button>';
+   });
+  });
+ }
+ nav.insertAdjacentHTML('beforeend',h+'</div>');
+};
+var misOpenModule=openModule;
+openModule=function(m){misActive='';misOpenModule(m)};
+if(currentUser)renderNav();
+</script>
 </body>
 </html>
