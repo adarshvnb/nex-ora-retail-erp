@@ -430,7 +430,7 @@ function field(f,i){var id='iw_'+slug(f[0]);var opts='<option>All</option>'+f[1]
 var ov=document.createElement('div');ov.className='iwOverlay';ov.id='iwOverlay';
 ov.innerHTML='<div class="iwWin" role="dialog" aria-modal="true" aria-label="Itemwise sales analysis">'
 +'<div class="iwBar"><div class="iwLights"><button class="iwLight iwRed" id="iwClose" title="Close" aria-label="Close"></button><button class="iwLight iwYellow" id="iwMin" title="Minimise" aria-label="Minimise"></button><button class="iwLight iwGreen" id="iwMax" title="Maximise" aria-label="Maximise"></button></div>'
-+'<div><div class="iwTitle">Itemwise</div><div class="iwSub">Reporting & Analytics &rsaquo; Reports &rsaquo; Itemwise &mdash; choose filters, then Next or Preview</div></div></div>'
++'<div><div class="iwTitle">Sales Analysis</div><div class="iwSub">Reporting & Analytics &rsaquo; Reports &rsaquo; Sales Analysis &mdash; choose filters, then Next or Preview</div></div></div>'
 +'<div class="iwBody"><div id="iwFilters"><div class="iwGrid"><div class="iwCol"><h4>Selection</h4>'
 +'<div class="iwField"><label for="iwDateMode">Date</label><div class="iwDates"><select id="iwDateMode"><option>All</option><option>Custom</option></select><input type="date" id="iwFrom" value="2026-12-01" disabled aria-label="From date"><input type="date" id="iwTo" value="2026-12-26" disabled aria-label="To date"></div></div>'
 +L.map(field).join('')+'</div><div class="iwCol"><h4>Analysis</h4>'+R.map(function(f,i){return field(f,i+L.length)}).join('')+'</div></div>'
@@ -457,7 +457,7 @@ var tq=0,tg=0,td=0,tt=0,tn=0;
 var body=lastRows.map(function(r,i){tq+=r.qty;tg+=r.gross;td+=r.disc;tt+=r.tax;tn+=r.net;return '<tr style="animation-delay:'+(i*28)+'ms"><td>'+r.date+'</td><td><b>'+r.name+'</b><br><small>'+r.sku+'</small></td><td>'+r.Department+'</td><td>'+r['Main Group']+'</td><td>'+r['Sub Group']+'</td><td>'+r.Category+'</td><td>'+r.Brand+'</td><td>'+r.Location+'</td><td>'+r['Sales Type']+'</td><td>'+r.trans+'</td><td class="iwNum">'+r.qty+'</td><td class="iwNum">'+money(r.price)+'</td><td class="iwNum">'+money(r.gross)+'</td><td class="iwNum">'+money(r.disc)+'</td><td class="iwNum">'+money(r.tax)+'</td><td class="iwNum"><b>'+money(r.net)+'</b></td></tr>'}).join('');
 report.innerHTML='<div class="iwChips">'+(chips.length?chips.map(function(c){return '<span class="iwChip">'+c+'</span>'}).join(''):'<span class="iwChip">All items \u00b7 All dates \u00b7 Both transaction types</span>')+'<span class="iwChip">'+lastRows.length+' record(s)</span><button class="iwBtn" id="iwCsv" style="padding:5px 14px">Export CSV</button></div>'
 +(lastRows.length?'<div class="iwTableWrap"><table class="iwTable"><thead><tr><th>Date</th><th>Item</th><th>Department</th><th>Main Group</th><th>Sub Group</th><th>Category</th><th>Brand</th><th>Location</th><th>Sales Type</th><th>Trans Type</th><th class="iwNum">Qty</th><th class="iwNum">Rate (AED)</th><th class="iwNum">Gross</th><th class="iwNum">Discount</th><th class="iwNum">Tax</th><th class="iwNum">Net Amount</th></tr></thead><tbody>'+body+'</tbody><tfoot><tr><td colspan="7">Total</td><td class="iwNum">'+tq+'</td><td></td><td class="iwNum">'+money(tg)+'</td><td class="iwNum">'+money(td)+'</td><td class="iwNum">'+money(tt)+'</td><td class="iwNum">'+money(tn)+'</td></tr></tfoot></table></div>':'<div class="iwEmpty">No sales match these selections. Press Previous and widen the filters.</div>');
-filters.style.display='none';report.classList.add('show');prev.disabled=false;ov.querySelector('.iwSub').textContent='Itemwise sales report \u2014 filtered by your selections';
+filters.style.display='none';report.classList.add('show');prev.disabled=false;ov.querySelector('.iwSub').textContent='Sales Analysis report \u2014 filtered by your selections';
 var csv=report.querySelector('#iwCsv');if(csv)csv.onclick=function(){var lines=[['Date','SKU','Item','Department','Main Group','Sub Group','Category','Brand','Location','Sales Type','Trans Type','Qty','Rate','Gross','Discount','Tax','Net']].concat(lastRows.map(function(r){return [r.date,r.sku,r.name,r.Department,r['Main Group'],r['Sub Group'],r.Category,r.Brand,r.Location,r['Sales Type'],r.trans,r.qty,r.price,r.gross.toFixed(2),r.disc.toFixed(2),r.tax.toFixed(2),r.net.toFixed(2)]}));var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.map(function(x){return x.join(',')}).join('\n')],{type:'text/csv'}));a.download='itemwise-sales.csv';a.click()};}
 ov.querySelector('#iwDateMode').onchange=function(e){var c=e.target.value!=='All';ov.querySelector('#iwFrom').disabled=!c;ov.querySelector('#iwTo').disabled=!c};
 ov.querySelector('#iwCancel').onclick=closeIW;ov.querySelector('#iwClose').onclick=closeIW;
@@ -543,13 +543,13 @@ body.dark .raCard{background:linear-gradient(145deg,rgba(70,110,190,.38),rgba(18
 /* Reporting & Analytics: macOS-style animated card-grid landing page. */
 var REPORTING_SECTIONS=[
 ['Dashboards',[['Management','Sales, profit and stock','🧭'],['Branch','Sales vs target','🏬'],['Department','Section performance','🗂️']]],
-['Reports',[['Daily Summary','Day-end totals','🌅'],['Audit','User changes','🕵️'],['Itemwise','Best and worst sellers','🏆'],['Category','Group comparison','🧺','Sales Analysis'],['Branch','Store comparison','🏪','Sales Analysis'],['Hourly','Peak hours','🕐','Sales Analysis'],['Margin','Profit on sales','💹','Sales Analysis']]],
+['Reports',[['Daily Summary','Day-end totals','🌅'],['Audit','User changes','🕵️'],['Sales Analysis','Best and worst sellers','🏆'],['Category','Group comparison','🧺','Sales Analysis'],['Branch','Store comparison','🏪','Sales Analysis'],['Hourly','Peak hours','🕐','Sales Analysis'],['Margin','Profit on sales','💹','Sales Analysis'],['Fast/Slow Moving','Reorder or clear','🐇','Stock Analysis'],['Shrinkage','Loss and damage','📉','Stock Analysis']]],
 
-['Stock Analysis',[['Ageing','Days in stock','⏳'],['Fast/Slow Moving','Reorder or clear','🐇'],['Shrinkage','Loss and damage','📉']]],
+
 ['POS',[['Collection','Cash and card totals','💳'],['Cashier','Short or excess','🧑‍💼'],['Counter','Counter sales','🛎️']]]];
 function openReporting(){try{currentModule='Reporting & Analytics'}catch(e){}var t=document.getElementById('pageTitle');if(t)t.textContent='Reporting & Analytics';if(typeof renderNav==='function')renderNav();var d=0;
 document.getElementById('content').innerHTML='<div class="raWrap"><div class="raHead"><h2>Reporting &amp; Analytics</h2><p>Choose a report — dashboards, sales and stock analysis, and POS summaries.</p></div>'
-+REPORTING_SECTIONS.map(function(sec){return '<section class="raSection"><h3>'+sec[0]+'</h3><div class="raGrid">'+sec[1].map(function(c){var click=c[0]==='Itemwise'?'openItemwise()':"openMis('"+(c[3]||sec[0])+"','"+c[0]+"')";return '<button type="button" class="raCard" style="--d:'+(d++)+'" onclick="'+click+'"><span class="raArrow">›</span><span class="raIcon">'+c[2]+'</span><b>'+c[0]+'</b><span>'+c[1]+'</span></button>'}).join('')+'</div></section>'}).join('')+'</div>';window.scrollTo(0,0)}
++REPORTING_SECTIONS.map(function(sec){return '<section class="raSection"><h3>'+sec[0]+'</h3><div class="raGrid">'+sec[1].map(function(c){var click=c[0]==='Sales Analysis'?'openItemwise()':"openMis('"+(c[3]||sec[0])+"','"+c[0]+"')";return '<button type="button" class="raCard" style="--d:'+(d++)+'" onclick="'+click+'"><span class="raArrow">›</span><span class="raIcon">'+c[2]+'</span><b>'+c[0]+'</b><span>'+c[1]+'</span></button>'}).join('')+'</div></section>'}).join('')+'</div>';window.scrollTo(0,0)}
 (function(){var prev=renderNav;renderNav=function(){prev();var s=document.querySelector('.misSection');if(s)s.innerHTML='<button class="navBtn'+(typeof currentModule!=='undefined'&&currentModule==='Reporting & Analytics'?' active':'')+'" onclick="openReporting()">📊 Reporting &amp; Analytics</button>'};renderNav()})();
 </script>
 
@@ -562,7 +562,7 @@ body.dark .macBack{color:#64d2ff;background:linear-gradient(145deg,rgba(70,110,1
 <script>
 /* Back navigation: clickable breadcrumb heading segments + macOS-style back button on every page. */
 (function(){
-var SECTIONS=['Dashboards','Reports','Stock Analysis','POS'];
+var SECTIONS=['Dashboards','Reports','POS'];
 var stack=[],suppress=false,titleEl=document.getElementById('pageTitle');if(!titleEl)return;
 var backBtn=document.createElement('button');backBtn.type='button';backBtn.className='macBack';backBtn.innerHTML='‹ Back';backBtn.title='Go back';backBtn.setAttribute('aria-label','Go back');
 titleEl.parentNode.insertBefore(backBtn,titleEl);
@@ -570,11 +570,11 @@ function segs(t){return t.split(/\s*[›>]\s*|\s+-\s+/).map(function(s){return s
 function scrollSection(sec){setTimeout(function(){var hs=document.querySelectorAll('.raSection > h3');for(var i=0;i<hs.length;i++){if(hs[i].textContent.trim().toUpperCase()===sec.toUpperCase()){hs[i].scrollIntoView({behavior:'smooth',block:'start'});return}}},80)}
 function goSegment(seg){suppress=true;
  if(seg==='Reporting & Analytics'){openReporting()}
- else if(seg==='Sales Analysis'){openReporting('Reports')}else if(SECTIONS.indexOf(seg)>=0){openReporting(seg)}
+ else if(seg==='Sales Analysis'||seg==='Stock Analysis'){openReporting('Reports')}else if(SECTIONS.indexOf(seg)>=0){openReporting(seg)}
  else if(typeof openModule==='function'){openModule(seg)}
  setTimeout(function(){suppress=false;sync(true)},350)}
 function reopen(title){var s=segs(title);suppress=true;
- if((SECTIONS.indexOf(s[0])>=0||s[0]==='Sales Analysis')&&s.length>=2){if(s[1]==='Itemwise'){openReporting('Reports');openItemwise()}else openMis(s[0]==='Reports'&&['Category','Branch','Hourly','Margin'].indexOf(s[1])>=0?'Sales Analysis':s[0],s[1])}  else if(s[0]==='Reporting & Analytics'&&s.length===1)openReporting();
+ if((SECTIONS.indexOf(s[0])>=0||s[0]==='Sales Analysis'||s[0]==='Stock Analysis')&&s.length>=2){if(s[1]==='Sales Analysis'||s[1]==='Itemwise'){openReporting('Reports');openItemwise()}else openMis(s[0]==='Reports'&&['Category','Branch','Hourly','Margin'].indexOf(s[1])>=0?'Sales Analysis':s[0]==='Reports'&&['Fast/Slow Moving','Shrinkage'].indexOf(s[1])>=0?'Stock Analysis':s[0],s[1])}  else if(s[0]==='Reporting & Analytics'&&s.length===1)openReporting();
  else if(s[0]==='Reporting & Analytics'&&s.length===1)openReporting();else if(s[0]==='Reporting & Analytics'&&s.length>=3){if(s[2]==='Itemwise'){openReporting();openItemwise()}else openMis(s[1],s[2])}
  else if(s[0]==='Reporting & Analytics'&&s.length===2){openReporting(s[1])}
  else if(typeof openModule==='function')openModule(s[0]);
@@ -606,7 +606,7 @@ sync(false);processHeadings();
 function openReporting(section){try{currentModule='Reporting & Analytics'}catch(e){}var secs=section?REPORTING_SECTIONS.filter(function(s){return s[0]===section}):REPORTING_SECTIONS;if(!secs.length)secs=REPORTING_SECTIONS;
 var t=document.getElementById('pageTitle');if(t)t.textContent=section?'Reporting & Analytics › '+section:'Reporting & Analytics';if(typeof renderNav==='function')renderNav();var d=0;
 document.getElementById('content').innerHTML='<div class="raWrap"><div class="raHead"><h2>'+(section||'Reporting &amp; Analytics')+'</h2><p>'+(section?'Choose a report in '+section+'.':'Choose a report — dashboards, sales and stock analysis, and POS summaries.')+'</p></div>'
-+secs.map(function(sec){return '<section class="raSection"><h3>'+sec[0]+'</h3><div class="raGrid">'+sec[1].map(function(c){var click=c[0]==='Itemwise'?'openItemwise()':"openMis('"+(c[3]||sec[0])+"','"+c[0]+"')";return '<button type="button" class="raCard" style="--d:'+(d++)+'" onclick="'+click+'"><span class="raArrow">›</span><span class="raIcon">'+c[2]+'</span><b>'+c[0]+'</b><span>'+c[1]+'</span></button>'}).join('')+'</div></section>'}).join('')+'</div>';window.scrollTo(0,0)}
++secs.map(function(sec){return '<section class="raSection"><h3>'+sec[0]+'</h3><div class="raGrid">'+sec[1].map(function(c){var click=c[0]==='Sales Analysis'?'openItemwise()':"openMis('"+(c[3]||sec[0])+"','"+c[0]+"')";return '<button type="button" class="raCard" style="--d:'+(d++)+'" onclick="'+click+'"><span class="raArrow">›</span><span class="raIcon">'+c[2]+'</span><b>'+c[0]+'</b><span>'+c[1]+'</span></button>'}).join('')+'</div></section>'}).join('')+'</div>';window.scrollTo(0,0)}
 (function(){var prev=renderNav;renderNav=function(){prev();var s=document.querySelector('.misSection');if(!s)return;var title=(document.getElementById('pageTitle')||{}).textContent||'';
 s.innerHTML='<button class="navBtn'+(title.indexOf('Reporting & Analytics')===0?' active':'')+'" onclick="openReporting()">📊 Reporting &amp; Analytics</button>'
 +REPORTING_SECTIONS.map(function(sec){return '<button class="navBtn raSub'+(title==='Reporting & Analytics › '+sec[0]?' active':'')+'" onclick="openReporting(\''+sec[0]+'\')">'+sec[0]+'</button>'}).join('')};renderNav()})();
@@ -615,5 +615,5 @@ s.innerHTML='<button class="navBtn'+(title.indexOf('Reporting & Analytics')===0?
 <style>.raSub{margin-left:10px!important;width:calc(100% - 10px)!important;font-size:12px!important;line-height:1.25;white-space:normal}.macBack{margin-right:4px}#pageTitle{flex:1 1 auto;min-width:0}.topbar{flex-wrap:wrap}</style>
 
 <script>/* Moved sales-analysis reports now sit under Reports in headings/breadcrumbs. */
-(function(){var prev=openMis;openMis=function(group,leaf){prev(group,leaf);if(group==='Sales Analysis'){var t=document.getElementById('pageTitle');if(t)t.textContent='Reports - '+leaf;document.querySelectorAll('#content h3').forEach(function(h){if(h.textContent.indexOf('Sales Analysis - ')===0)h.textContent='Reports - '+leaf})}}})();
+(function(){var prev=openMis;openMis=function(group,leaf){prev(group,leaf);if(group==='Sales Analysis'||group==='Stock Analysis'){var t=document.getElementById('pageTitle');if(t)t.textContent='Reports - '+leaf;document.querySelectorAll('#content h3').forEach(function(h){if(h.textContent.indexOf('Sales Analysis - ')===0||h.textContent.indexOf('Stock Analysis - ')===0)h.textContent='Reports - '+leaf})}}})();
 </script>
