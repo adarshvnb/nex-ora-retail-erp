@@ -714,3 +714,5 @@ document.addEventListener('change',function(e){if(e.target&&['iw_department','iw
 window.iwItemsMode=function(){return mode};
 })();
 </script>
+
+<style>/* Items toggle sits inside the field row. */div:has(>#iw_items_toggle){position:relative}#iw_items_toggle{position:absolute;top:12px;right:6px;width:104px;margin:0;z-index:3;background:rgba(120,140,180,.28)}#iw_items_toggle .thumb{width:48px}#iw_items_toggle.is .thumb{transform:translateX(50px)}#iw_items_toggle button{padding:4px 0;font-size:12px}#iw_items,#iw_item_code{width:100%;box-sizing:border-box;padding-right:120px;min-height:44px}#iw_item_code{margin:6px 0 4px}</style>
