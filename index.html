@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEX-ORA — Web ERP Platform</title>
+<meta name="description" content="NEX-ORA Web ERP Platform: retail ERP by Adarsh — POS, inventory, purchasing, accounting, HR/payroll and UAE e-invoicing.">
+<style>
+:root{--navy:#0B1F4B;--turq:#00D6C6;--bg:#eef3fb;--card:rgba(255,255,255,.62);--text:#0B1F4B;--muted:#4a5a7a}
+body.dark{--bg:#07122e;--card:rgba(20,38,80,.55);--text:#eaf2ff;--muted:#a9bce0}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(0,214,198,.35),transparent 60%),radial-gradient(800px 500px at -10% 20%,rgba(11,31,75,.35),transparent 60%),var(--bg);color:var(--text);transition:.3s}
+.glass{background:var(--card);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.45);border-radius:22px;box-shadow:0 18px 45px rgba(11,31,75,.16)}
+header{display:flex;align-items:center;gap:14px;padding:16px 5%;position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:24px;letter-spacing:.5px}
+.logo small{display:block;font-size:11px;color:#00a99b;letter-spacing:2.5px;text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:18px;align-items:center}nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:14px}
+button{cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font-weight:700;background:var(--turq);color:#043b37}
+.ghost{background:transparent;border:1px solid var(--muted);color:var(--text)}
+main{padding:24px 5% 60px;max-width:1180px;margin:auto}
+.hero{padding:48px 36px;text-align:center}
+.hero h1{font-size:clamp(32px,6vw,58px);margin:12px 0}.hero p{color:var(--muted);font-size:18px;max-width:720px;margin:auto}
+.accent{color:#00a99b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:26px 0}
+.card{padding:24px}.card h3{margin:8px 0}.card p{color:var(--muted);line-height:1.55}.icon{font-size:28px}
+h2{font-size:30px;margin:42px 0 6px}.sub{color:var(--muted)}
+table{width:100%;border-collapse:collapse}.wrap{padding:10px 24px;overflow-x:auto}td,th{padding:12px 8px;border-bottom:1px solid rgba(120,140,180,.25);text-align:left}
+.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:20px}
+.login{padding:28px}.login label{font-size:13px;font-weight:700}.login input{width:100%;padding:12px 14px;margin:6px 0 16px;border-radius:12px;border:1px solid rgba(120,140,180,.4);background:rgba(255,255,255,.7);font-size:15px}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.dash{padding:24px}.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kpi{padding:16px;border-radius:16px;background:linear-gradient(135deg,rgba(0,214,198,.25),rgba(11,31,75,.08))}
+.kpi b{font-size:22px;display:block}.kpi span{color:var(--muted);font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:18px}.bar{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--turq),var(--navy))}
+footer{text-align:center;color:var(--muted);padding:30px 5%}
+@media(max-width:640px){nav a{display:none}}
+</style>
+</head>
+<body>
+<header class="glass" style="border-radius:0">
+<div class="logo">
+<svg width="46" height="46" viewBox="0 0 64 64" role="img" aria-label="NEX-ORA ribbon N logo"><path d="M10 54 V10 L26 10 L44 38 V10 L54 10 V54 L38 54 L20 26 V54 Z" fill="#0B1F4B"/><path d="M20 26 L44 38 L54 54 L38 54 Z" fill="#00D6C6" opacity=".92"/><path d="M10 10 L26 10 L20 26 L10 20 Z" fill="#00D6C6"/></svg>
+<span>NEX-ORA<small>Web ERP Platform</small></span>
+</div>
+<nav><a href="#features">Features</a><a href="#modules">Modules</a><a href="#demo">Demo</a><button class="ghost" onclick="document.body.classList.toggle('dark')">Light / Dark</button></nav>
+</header>
+<main>
+<section class="hero glass">
+<svg width="96" height="96" viewBox="0 0 64 64" role="img" aria-label="NEX-ORA ribbon N logo"><path d="M10 54 V10 L26 10 L44 38 V10 L54 10 V54 L38 54 L20 26 V54 Z" fill="#0B1F4B"/><path d="M20 26 L44 38 L54 54 L38 54 Z" fill="#00D6C6" opacity=".92"/><path d="M10 10 L26 10 L20 26 L10 20 Z" fill="#00D6C6"/></svg>
+<h1>Retail ERP, <span class="accent">beautifully connected.</span></h1>
+<p>NEX-ORA brings POS, inventory, purchasing, accounting, customers, HR and UAE e-invoicing together in one liquid-glass web platform. A retail ERP project by Adarsh.</p>
+<p style="margin-top:22px"><a href="#demo"><button>View demo</button></a> <a href="https://github.com/adarshvnb/nex-ora-retail-erp"><button class="ghost">GitHub repository</button></a></p>
+</section>
+<h2 id="features">Features</h2><p class="sub">Everything a UAE retail business needs, in light and dark liquid-glass design.</p>
+<div class="grid">
+<div class="card glass"><div class="icon">🔐</div><h3>Login &amp; user management</h3><p>Admin panel with roles and permissions for managers, cashiers, accountants, storekeepers and HR.</p></div>
+<div class="card glass"><div class="icon">🧾</div><h3>POS with 5% VAT</h3><p>Fast barcode checkout, discounts, multiple payment methods and UAE VAT on every tax invoice.</p></div>
+<div class="card glass"><div class="icon">📦</div><h3>Inventory</h3><p>Barcodes, categories, stock levels, reorder points and automatic low-stock alerts.</p></div>
+<div class="card glass"><div class="icon">🛒</div><h3>Purchasing</h3><p>Local purchase orders (LPO), goods received notes (GRN) and supplier invoice matching.</p></div>
+<div class="card glass"><div class="icon">📊</div><h3>Accounting</h3><p>Journals, VAT return summary, profit &amp; loss, balance sheet and trial balance.</p></div>
+<div class="card glass"><div class="icon">👥</div><h3>HR &amp; payroll</h3><p>Employees, attendance, leave, monthly payroll and WPS salary file generation.</p></div>
+<div class="card glass"><div class="icon">🌐</div><h3>UAE e-invoicing</h3><p>Peppol-based e-invoicing with three-way matching of LPO, GRN and supplier invoice.</p></div>
+<div class="card glass"><div class="icon">📈</div><h3>Reports &amp; dashboard</h3><p>Sales, ageing, inventory valuation and VAT reports with a live KPI dashboard.</p></div>
+</div>
+<h2 id="modules">Modules</h2><p class="sub">One platform, connected end to end.</p>
+<div class="wrap glass"><table>
+<tr><th>Module</th><th>Purpose</th></tr>
+<tr><td>Dashboard</td><td>KPIs, charts and alerts</td></tr>
+<tr><td>POS &amp; Sales</td><td>Checkout, quotations, invoices and returns</td></tr>
+<tr><td>Inventory</td><td>Products, barcodes and stock control</td></tr>
+<tr><td>Purchasing</td><td>LPO, GRN and supplier invoices</td></tr>
+<tr><td>Accounting</td><td>VAT, P&amp;L and financial statements</td></tr>
+<tr><td>Customers</td><td>Profiles, credit limits and statements</td></tr>
+<tr><td>HR &amp; Payroll</td><td>Employees, payroll and WPS</td></tr>
+<tr><td>E-invoicing</td><td>Peppol submission and three-way matching</td></tr>
+</table></div>
+<h2 id="demo">Demo preview</h2><p class="sub">Illustrative mock screens with generic sample data.</p>
+<div class="demo">
+<form class="login glass" onsubmit="event.preventDefault();document.getElementById('msg').textContent='Demo only — this mock login does not sign you in.'">
+<h3>Sign in to NEX-ORA</h3>
+<label>Username</label><input value="admin" autocomplete="off">
+<label>Password</label><input type="password" value="demo-password" autocomplete="off">
+<button type="submit" style="width:100%">Sign in (demo)</button>
+<p class="note" id="msg">Demo mock — sample account: admin. No real credentials are used or stored.</p>
+</form>
+<section class="dash glass">
+<h3>Dashboard preview</h3>
+<div class="kpis">
+<div class="kpi"><span>Today's sales</span><b>AED 12,480</b></div>
+<div class="kpi"><span>Gross profit</span><b>AED 3,920</b></div>
+<div class="kpi"><span>Low-stock items</span><b>14</b></div>
+<div class="kpi"><span>VAT payable</span><b>AED 2,310</b></div>
+</div>
+<div class="bars"><div class="bar" style="height:35%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:45%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:62%"></div><div class="bar" style="height:88%"></div><div class="bar" style="height:100%"></div></div>
+<p class="note">Weekly sales trend (sample data). Pending LPOs: 3 · Receivables: AED 18,750</p>
+</section>
+</div>
+</main>
+<footer>NEX-ORA Web ERP Platform · Retail ERP project by Adarsh · Navy #0B1F4B · Turquoise #00D6C6</footer>
+</body>
+</html>
