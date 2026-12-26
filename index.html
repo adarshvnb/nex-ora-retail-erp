@@ -421,9 +421,9 @@ body.dark .iwTable th{background:rgba(30,45,70,.95)}
 (function(){
 'use strict';
 try{MIS.forEach(function(g){if(g[0]==='Sales Analysis'){g[1]=g[1].map(function(x){return x==='Item'?'Itemwise':x})}})}catch(e){}
-var cats=[];try{products.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)})}catch(e){}
+var cats=['Grocery Food','Staples','Roastery','Bakery','Chilled & Dairy','Frozen Foods','Fruits & Vegetables','Fish & Seafood','Butchery','Delicatessen','Hot Food','Grocery Non-Food','Health & Beauty','Household','Stationery','Tobacco & Accessories','Electronics','Home Appliances','IT Products','Mobile & Accessories','Garments','Textiles','Footwear','Luggage','Jewellery & Accessories','Watches & Clocks','Home Furnishing','Toys & Sports','Telephone Cards','Studio','Loyalty','Other Counter Sales','Shop Consumption'];
 var itemNames=[];try{itemNames=products.map(function(p){return p.name})}catch(e){}
-var L=[['Location',['Dubai Main Store','Abu Dhabi Branch','Sharjah Branch','Central Warehouse']],['Main Group',['Food','Fresh','Non-Food','Household']],['Sub Group',['Staples','Dairy & Eggs','Bakery','Beverages','Frozen','Personal Care']],['Group',cats],['Items',itemNames],['Brand',['Almarai','Emirates Fresh','Noor','Masafi','Puck','Local Farm']],['Vendor',['Gulf Foods LLC','Emirates Distribution','Al Noor Trading','FreshMart Wholesale']],['Paymode',['Cash','Card','Apple Pay','Bank Transfer','Credit']],['Sales Person',['Adarsh','Fatima','Rahul','Mariam','Joseph']],['Type',['Retail','Wholesale','Online']],['Country',['UAE','India','Pakistan','Philippines','Saudi Arabia']],['Season',['Winter 2026','Summer 2026','Ramadan','Eid','Back to School']],['Tax',['VAT 5%','Zero Rated','Exempt']],['Doc Type',['Tax Invoice','POS Receipt','Credit Note','Delivery Note']],['Manufacture',['Almarai Co.','Emirates Fresh Foods','Noor Oil Co.','Masafi LLC','Local Bakery']],['Customer',['Walk-in Customer','Al Noor Supermarket','City Mart','Hotel Grand','Office Pantry']]];
+var L=[['Location',['Dubai Main Store','Abu Dhabi Branch','Sharjah Branch','Central Warehouse']],['Main Group',['Food','Fresh','Non-Food & Personal Care','Electronics','Fashion & Lifestyle','Services & Counters','Internal Use']],['Sub Group',['Grocery Food','Staples','Roastery','Bakery','Chilled & Dairy','Frozen Foods','Fruits & Vegetables','Fish & Seafood','Butchery','Delicatessen','Hot Food','Grocery Non-Food','Health & Beauty','Household','Stationery','Tobacco & Accessories','Electronics','Home Appliances','IT Products','Mobile & Accessories','Garments','Textiles','Footwear','Luggage','Jewellery & Accessories','Watches & Clocks','Home Furnishing','Toys & Sports','Telephone Cards','Studio','Loyalty','Other Counter Sales','Shop Consumption']],['Group',cats],['Items',itemNames],['Brand',['Almarai','Emirates Fresh','Noor','Masafi','Puck','Local Farm']],['Vendor',['Gulf Foods LLC','Emirates Distribution','Al Noor Trading','FreshMart Wholesale']],['Paymode',['Cash','Card','Apple Pay','Bank Transfer','Credit']],['Sales Person',['Adarsh','Fatima','Rahul','Mariam','Joseph']],['Type',['Retail','Wholesale','Online']],['Country',['UAE','India','Pakistan','Philippines','Saudi Arabia']],['Season',['Winter 2026','Summer 2026','Ramadan','Eid','Back to School']],['Tax',['VAT 5%','Zero Rated','Exempt']],['Doc Type',['Tax Invoice','POS Receipt','Credit Note','Delivery Note']],['Manufacture',['Almarai Co.','Emirates Fresh Foods','Noor Oil Co.','Masafi LLC','Local Bakery']],['Customer',['Walk-in Customer','Al Noor Supermarket','City Mart','Hotel Grand','Office Pantry']]];
 var R=[['Sales Type',['POS','BACK OFFICE','ICS']],['Scaleable',['Yes','No']],['Catalog Code',['CAT-001','CAT-002','CAT-003','CAT-004']],['Analysis 1',['Region - Dubai','Region - Abu Dhabi','Region - Sharjah']],['Analysis 2',['Channel - Store','Channel - Online','Channel - Wholesale']],['Analysis 3',['Segment - A','Segment - B','Segment - C']],['Analysis 4',['Margin - High','Margin - Medium','Margin - Low']],['Analysis 5',['Movement - Fast','Movement - Slow','Movement - Seasonal']],['Analysis 6',['Class - Core','Class - Premium','Class - Value']],['Disc Promotion',['No Promotion','Weekend Offer','Buy 2 Get 1','Clearance']],['Promotion 1',['Winter Sale','Festive Offer','None']],['Promotion 2',['Loyalty Bonus','Bundle Deal','None']],['Promotion 3',['Flash Sale','Member Price','None']],['Group Type',['Retail Group','Wholesale Group','Institutional']]];
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'_')}
 function field(f,i){var id='iw_'+slug(f[0]);var opts='<option>All</option>'+f[1].map(function(o){return '<option>'+o+'</option>'}).join('');return '<div class="iwField" style="animation-delay:'+(i*22)+'ms"><label for="'+id+'">'+f[0]+'</label><select id="'+id+'" data-iw="'+f[0]+'">'+opts+'</select></div>'}
@@ -443,7 +443,7 @@ var win=ov.querySelector('.iwWin'),filters=ov.querySelector('#iwFilters'),report
 function openIW(){ov.classList.remove('closing');win.classList.remove('min');showFilters();requestAnimationFrame(function(){ov.classList.add('open')})}
 function closeIW(){ov.classList.add('closing');setTimeout(function(){ov.classList.remove('open','closing')},300)}
 function showFilters(){report.classList.remove('show');filters.style.display='';prev.disabled=true;ov.querySelector('.iwSub').textContent='MIS \u203a Sales Analysis \u203a Itemwise \u2014 choose filters, then Next or Preview'}
-function rows(){var all=L.concat(R),out=[];for(var i=0;i<24;i++){var p=products[i%products.length],v=Math.floor(i/products.length),r={date:'2026-12-'+String(2+((i*3)%24)).padStart(2,'0'),sku:p.sku,name:p.name,price:p.price,trans:(i%7===6?'Sales Return':'Sales'),batch:i%3!==0,serial:i%4!==0,autoGrn:i%2===0};all.forEach(function(f,fi){if(f[0]==='Items')r[f[0]]=p.name;else if(f[0]==='Group')r[f[0]]=p.cat;else r[f[0]]=f[1][(i+v+fi)%f[1].length]});r.qty=(3+((i*5)%18))*(r.trans==='Sales Return'?-1:1);r.gross=r.qty*p.price;r.disc=r.gross*((i%4)*0.025);r.tax=(r.gross-r.disc)*(r.Tax==='VAT 5%'?0.05:0);r.net=r.gross-r.disc+r.tax;out.push(r)}return out}
+function rows(){var all=L.concat(R),out=[];for(var i=0;i<Math.max(48,products.length);i++){var p=products[i%products.length],v=Math.floor(i/products.length),r={date:'2026-12-'+String(2+((i*3)%24)).padStart(2,'0'),sku:p.sku,name:p.name,price:p.price,trans:(i%7===6?'Sales Return':'Sales'),batch:i%3!==0,serial:i%4!==0,autoGrn:i%2===0};all.forEach(function(f,fi){if(f[0]==='Items')r[f[0]]=p.name;else if(f[0]==='Group')r[f[0]]=p.cat;else if(f[0]==='Main Group')r[f[0]]=p.mainGroup||p.cat;else if(f[0]==='Sub Group')r[f[0]]=p.subGroup||p.cat;else r[f[0]]=f[1][(i+v+fi)%f[1].length]});r.qty=(3+((i*5)%18))*(r.trans==='Sales Return'?-1:1);r.gross=r.qty*p.price;r.disc=r.gross*((i%4)*0.025);r.tax=(r.gross-r.disc)*(r.Tax==='VAT 5%'?0.05:0);r.net=r.gross-r.disc+r.tax;out.push(r)}return out}
 function money(n){return n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}
 var lastRows=[];
 function showReport(){var sel={},chips=[];ov.querySelectorAll('select[data-iw]').forEach(function(s){sel[s.getAttribute('data-iw')]=s.value;if(s.value!=='All')chips.push(s.getAttribute('data-iw')+': '+s.value)});
@@ -475,3 +475,52 @@ try{if(currentUser&&typeof renderNav==='function')renderNav()}catch(e){}
 </script>
 
 <style>body.dark .iwBtn{background:rgba(255,255,255,.13);color:#eef6ff}body.dark .iwBtn.primary{background:linear-gradient(180deg,#2ea3ff,#0a6cff);color:#fff}body.dark .iwFoot{background:rgba(255,255,255,.04)}body.dark .iwCheck{background:rgba(255,255,255,.09)}.iwField select,.iwField input,.iwDates>*{min-width:0}.iwDates{grid-template-columns:82px 1fr 1fr}@media(max-width:560px){.iwField{grid-template-columns:96px 1fr}.iwBody{padding:14px 12px 6px}.iwBtn{padding:9px 14px}}</style>
+
+<script>
+/* Category tree: Main Group > Sub Group. Used by Itemwise filter, Inventory and MIS Category analysis. */
+var CATEGORY_TREE={
+'Food':['Grocery Food','Staples','Roastery','Bakery','Chilled & Dairy','Frozen Foods'],
+'Fresh':['Fruits & Vegetables','Fish & Seafood','Butchery','Delicatessen','Hot Food'],
+'Non-Food & Personal Care':['Grocery Non-Food','Health & Beauty','Household','Stationery','Tobacco & Accessories'],
+'Electronics':['Electronics','Home Appliances','IT Products','Mobile & Accessories'],
+'Fashion & Lifestyle':['Garments','Textiles','Footwear','Luggage','Jewellery & Accessories','Watches & Clocks','Home Furnishing','Toys & Sports'],
+'Services & Counters':['Telephone Cards','Studio','Loyalty','Other Counter Sales'],
+'Internal Use':['Shop Consumption']};
+window.CATEGORY_TREE=CATEGORY_TREE;
+window.subGroupsFor=function(main){return main&&main!=='All'?(CATEGORY_TREE[main]||[]).slice():Object.keys(CATEGORY_TREE).reduce(function(a,k){return a.concat(CATEGORY_TREE[k])},[])};
+(function(){
+var map={'SKU-1001':['Food','Staples'],'SKU-1002':['Food','Grocery Food'],'SKU-1003':['Food','Chilled & Dairy'],'SKU-1004':['Food','Bakery'],'SKU-1005':['Fresh','Butchery'],'SKU-1006':['Food','Grocery Food'],'SKU-1007':['Non-Food & Personal Care','Household'],'SKU-1008':['Non-Food & Personal Care','Health & Beauty']};
+products.forEach(function(p){var m=map[p.sku];if(m){p.mainGroup=m[0];p.subGroup=m[1];p.cat=m[1]}});
+var extra=[
+[2001,'Roasted Arabic Coffee 500g','Food','Roastery',42,28,60],[2002,'Frozen Mixed Vegetables 1kg','Food','Frozen Foods',14,8,80],
+[2003,'Fresh Tomatoes 1kg','Fresh','Fruits & Vegetables',8.5,5,90],[2004,'Fresh Salmon Fillet 1kg','Fresh','Fish & Seafood',89,62,25],
+[2005,'Sliced Turkey Ham 200g','Fresh','Delicatessen',24,15,40],[2006,'Chicken Biryani Meal','Fresh','Hot Food',22,12,50],
+[2007,'Aluminium Foil 30m','Non-Food & Personal Care','Grocery Non-Food',11,6,70],[2008,'A4 Notebook 200 Pages','Non-Food & Personal Care','Stationery',9,4.5,120],
+[2009,'Cigarette Lighter','Non-Food & Personal Care','Tobacco & Accessories',5,2,100],
+[2010,'43 inch 4K Smart TV','Electronics','Electronics',1199,900,12],[2011,'Air Fryer 5L','Electronics','Home Appliances',349,240,20],
+[2012,'Wireless Mouse','Electronics','IT Products',79,45,45],[2013,'USB-C Fast Charger','Electronics','Mobile & Accessories',65,35,75],
+[2014,"Men's Cotton T-Shirt",'Fashion & Lifestyle','Garments',49,25,80],[2015,'Printed Cotton Fabric 1m','Fashion & Lifestyle','Textiles',29,16,65],
+[2016,'Running Shoes','Fashion & Lifestyle','Footwear',199,120,35],[2017,'Cabin Trolley Bag','Fashion & Lifestyle','Luggage',249,150,18],
+[2018,'Fashion Necklace','Fashion & Lifestyle','Jewellery & Accessories',89,40,30],[2019,'Analogue Wall Clock','Fashion & Lifestyle','Watches & Clocks',69,35,28],
+[2020,'Cotton Bedsheet Set','Fashion & Lifestyle','Home Furnishing',129,70,32],[2021,'Football Size 5','Fashion & Lifestyle','Toys & Sports',59,30,44],
+[2022,'Mobile Top-up Card AED 50','Services & Counters','Telephone Cards',50,47,200],[2023,'Passport Photo Service','Services & Counters','Studio',35,10,999],
+[2024,'Loyalty Points Redemption','Services & Counters','Loyalty',10,10,999],[2025,'Gift Wrapping Service','Services & Counters','Other Counter Sales',15,5,999],
+[2026,'Store Cleaning Supplies (Internal)','Internal Use','Shop Consumption',25,18,40]];
+extra.forEach(function(x,i){if(products.some(function(p){return p.sku==='SKU-'+x[0]}))return;products.push({id:101+i,sku:'SKU-'+x[0],barcode:'629100'+x[0]+'01',name:x[1],cat:x[3],mainGroup:x[2],subGroup:x[3],price:x[4],cost:x[5],stock:x[6],reorder:Math.max(5,Math.round(x[6]/4))})});
+})();
+/* Itemwise filter: Sub Group options depend on the selected Main Group. */
+document.addEventListener('change',function(e){if(!e.target||e.target.id!=='iw_main_group')return;var sub=document.getElementById('iw_sub_group');if(!sub)return;sub.innerHTML='<option>All</option>'+subGroupsFor(e.target.value).map(function(s){return '<option>'+s+'</option>'}).join('');sub.value='All'});
+/* Inventory: product categories shown as Main Group > Sub Group, with dependent filters. */
+function inventory(){var main=window._invMain||'All',sub=window._invSub||'All';var rows=products.filter(function(p){return (main==='All'||p.mainGroup===main)&&(sub==='All'||p.subGroup===sub)});
+var tree=Object.keys(CATEGORY_TREE).map(function(m){var n=products.filter(function(p){return p.mainGroup===m}).length;return '<details style="margin:4px 0"><summary><b>'+m+'</b> ('+n+' items)</summary><div style="margin:4px 0 4px 16px;color:var(--muted)">'+CATEGORY_TREE[m].map(function(s){return s+' ('+products.filter(function(p){return p.subGroup===s}).length+')'}).join(' · ')+'</div></details>'}).join('');
+var opts=function(list,val){return '<option'+(val==='All'?' selected':'')+'>All</option>'+list.map(function(s){return '<option'+(s===val?' selected':'')+'>'+s+'</option>'}).join('')};
+return '<div class="panel glass" style="margin-top:0"><h3>Inventory list</h3>'
++'<div style="margin:10px 0"><b>Product categories (Main Group &gt; Sub Group)</b>'+tree+'</div>'
++'<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><label>Main Group <select id="invMain" onchange="window._invMain=this.value;window._invSub=\'All\';document.getElementById(\'content\').innerHTML=inventory()">'+opts(Object.keys(CATEGORY_TREE),main)+'</select></label>'
++'<label>Sub Group <select id="invSub" onchange="window._invSub=this.value;document.getElementById(\'content\').innerHTML=inventory()">'+opts(subGroupsFor(main),sub)+'</select></label>'
++'<span class="badge">'+rows.length+' items</span></div>'
++'<table><tr><th>SKU</th><th>Item</th><th>Main Group</th><th>Sub Group</th><th>Price</th><th>Stock</th><th>Status</th></tr>'
++rows.map(function(p){var low=p.stock<=p.reorder;return '<tr><td>'+p.sku+'</td><td>'+p.name+'</td><td>'+(p.mainGroup||'')+'</td><td>'+(p.subGroup||p.cat)+'</td><td>'+money(p.price)+'</td><td>'+p.stock+'</td><td><span class="badge">'+(low?'Low stock':'In stock')+'</span></td></tr>'}).join('')+'</table></div>'}
+/* MIS Category analysis: aggregate by Main Group > Sub Group. */
+function misCats(){var by={};products.forEach(function(p){var key=(p.mainGroup||'Uncategorised')+' \u203a '+(p.subGroup||p.cat);var c=by[key]||(by[key]={cat:key,main:p.mainGroup||'',sub:p.subGroup||p.cat,qty:0,sales:0,profit:0,stock:0,value:0,skus:0});var q=Math.max(5,Math.round(p.stock*0.6));c.qty+=q;c.sales+=q*p.price;c.profit+=q*(p.price-p.cost);c.stock+=p.stock;c.value+=p.stock*p.cost;c.skus++});return Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return b.sales-a.sales})}
+</script>
