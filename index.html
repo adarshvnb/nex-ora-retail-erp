@@ -133,7 +133,7 @@ var saved=sessionStorage.getItem('nexora_session');if(saved){var u=getUsers().fi
 <script>
 /* ===== DASHBOARD & Reporting & Analytics =====
    Expandable submenu, one group under another:
-   Dashboards: Management, Branch, Department
+   CVP: Management, Branch, Department
    Reports: Daily Summary, Exception, Audit
    Sales Analysis: Item, Category, Branch, Hourly, Margin
    Stock Analysis: Ageing, Fast/Slow Moving, Shrinkage
@@ -141,7 +141,7 @@ var saved=sessionStorage.getItem('nexora_session');if(saved){var u=getUsers().fi
    Every leaf opens its own KPI + chart + table page built from the
    ERP sample data (products / sales) plus branch and POS samples. */
 var MIS=[
- ['Dashboards',['Management','Branch','Department']],
+ ['CVP',['Management','Branch','Department']],
  ['Reports',['Daily Summary','Exception','Audit']],
  ['Sales Analysis',['Item','Category','Branch','Hourly','Margin']],
  ['Stock Analysis',['Ageing','Fast/Slow Moving','Shrinkage']],
@@ -181,14 +181,14 @@ function misConfig(group,leaf){
  var branchRows=misBranches.map(function(b){return [b[0],money(b[1]),b[2],money(b[1]/b[2]),misPct(b[1]/misBranchTotal()*100)]});
  var branchChart=misBranches.map(function(b){return [b[0],b[1],money(b[1])]});
  switch(key){
- case 'Dashboards|Management':return{desc:'Company-wide view for management: sales, transactions, basket size and margin across all branches today.',
+ case 'CVP|Management':return{desc:'Company-wide view for management: sales, transactions, basket size and margin across all branches today.',
   kpis:[['Total sales today',money(misBranchTotal())],['Transactions',misBranchTxns()],['Average basket',money(misBranchTotal()/misBranchTxns())],['Gross margin',misPct(totalProfit/totalSales*100)]],
   chartTitle:'Sales by branch (today)',chart:branchChart,heads:['Branch','Sales','Transactions','Average basket','Share'],rows:branchRows};
- case 'Dashboards|Branch':return{desc:'Branch performance against the daily target, so under-performing branches stand out at a glance.',
+ case 'CVP|Branch':return{desc:'Branch performance against the daily target, so under-performing branches stand out at a glance.',
   kpis:[['Branches',misBranches.length],['Best branch',misBranches[0][0]],['Total sales',money(misBranchTotal())],['Target achievement',misPct(misBranchTotal()/misBranches.reduce(function(a,b){return a+b[3]},0)*100)]],
   chartTitle:'Sales vs daily target',chart:misBranches.map(function(b){return [b[0],b[1]/b[3]*100,misPct(b[1]/b[3]*100)]}),
   heads:['Branch','Sales','Daily target','Achievement','Transactions'],rows:misBranches.map(function(b){return [b[0],money(b[1]),money(b[3]),misPct(b[1]/b[3]*100),b[2]]})};
- case 'Dashboards|Department':return{desc:'Department (category) sales and margin from the item sample data, ranked by sales value.',
+ case 'CVP|Department':return{desc:'Department (category) sales and margin from the item sample data, ranked by sales value.',
   kpis:[['Departments',cats.length],['Top department',cats[0].cat],['Department sales',money(totalSales)],['Gross profit',money(totalProfit)]],
   chartTitle:'Sales by department',chart:cats.map(function(c){return [c.cat,c.sales,money(c.sales)]}),
   heads:['Department','Qty sold','Sales','Gross profit','Margin'],rows:cats.map(function(c){return [c.cat,c.qty,money(c.sales),money(c.profit),misPct(c.profit/c.sales*100)]})};
@@ -274,7 +274,7 @@ function misConfig(group,leaf){
   chartTitle:'Sales by counter',chart:ctr.map(function(c){return [c[0]+' ('+c[1]+')',c[3],money(c[3])]}),
   heads:['Counter','Branch','Bills','Sales','Avg. billing time','Status'],rows:ctr};}
  }
- return misConfig('Dashboards','Management');
+ return misConfig('CVP','Management');
 }
 function misPage(group,leaf){
  var cfg=misConfig(group,leaf);
@@ -542,7 +542,7 @@ body.dark .raCard{background:linear-gradient(145deg,rgba(70,110,190,.38),rgba(18
 <script>
 /* Reporting & Analytics: macOS-style animated card-grid landing page. */
 var REPORTING_SECTIONS=[
-['Dashboards',[['Management','Sales, profit and stock','🧭'],['Branch','Sales vs target','🏬'],['Department','Section performance','🗂️']]],
+['CVP',[['Management','Sales, profit and stock','🧭'],['Branch','Sales vs target','🏬'],['Department','Section performance','🗂️']]],
 ['Reports',[['Daily Summary','Day-end totals','🌅'],['Audit','User changes','🕵️'],['Sales Analysis','Best and worst sellers','🏆'],['Category','Group comparison','🧺','Sales Analysis'],['Branch','Store comparison','🏪','Sales Analysis'],['Hourly','Peak hours','🕐','Sales Analysis'],['Margin','Profit on sales','💹','Sales Analysis'],['Fast/Slow Moving','Reorder or clear','🐇','Stock Analysis'],['Shrinkage','Loss and damage','📉','Stock Analysis']]],
 
 
@@ -562,7 +562,7 @@ body.dark .macBack{color:#64d2ff;background:linear-gradient(145deg,rgba(70,110,1
 <script>
 /* Back navigation: clickable breadcrumb heading segments + macOS-style back button on every page. */
 (function(){
-var SECTIONS=['Dashboards','Reports','POS'];
+var SECTIONS=['CVP','Reports','POS'];
 var stack=[],suppress=false,titleEl=document.getElementById('pageTitle');if(!titleEl)return;
 var backBtn=document.createElement('button');backBtn.type='button';backBtn.className='macBack';backBtn.innerHTML='‹ Back';backBtn.title='Go back';backBtn.setAttribute('aria-label','Go back');
 titleEl.parentNode.insertBefore(backBtn,titleEl);
