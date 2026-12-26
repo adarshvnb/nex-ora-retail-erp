@@ -675,3 +675,42 @@ if(typeof openItemwise==='function'){var prev=openItemwise;openItemwise=function
 setTimeout(function(){refresh('open')},600);
 })();
 </script>
+
+<style>#iw_items_toggle{position:relative;display:flex;width:132px;padding:3px;border-radius:999px;background:rgba(120,140,180,.22);border:1px solid var(--line);margin:6px 0 2px}#iw_items_toggle .thumb{position:absolute;top:3px;left:3px;width:62px;height:calc(100% - 6px);border-radius:999px;background:linear-gradient(180deg,#fff,#e8f6ff);box-shadow:0 2px 8px rgba(11,31,75,.25);transition:transform .35s cubic-bezier(.32,1.4,.36,1)}#iw_items_toggle.is .thumb{transform:translateX(64px)}#iw_items_toggle button{position:relative;z-index:1;flex:1;padding:5px 0;background:transparent;color:var(--muted);font-size:12.5px;border-radius:999px}#iw_items_toggle button.on{color:#0B1F4B}#iw_item_code{margin:6px 0 4px}#iw_item_match{font-size:12.5px;font-weight:700;color:#00a99b;min-height:16px}#iw_item_match .cand{display:block;width:100%;text-align:left;background:transparent;color:var(--text);padding:4px 2px;font-size:12.5px;border-radius:8px}</style>
+<script>
+/* Sales Analysis Items: slide toggle All / Is (barcode or item code search). */
+(function(){
+var mode='All',matched=null;
+function el(id){return document.getElementById(id)}
+function setSelect(name){var s=el('iw_items');if(!s)return;if(![].some.call(s.options,function(o){return o.value===name})){var o=document.createElement('option');o.value=name;o.textContent=name;s.appendChild(o)}s.value=name}
+function apply(){if(mode==='All')setSelect('All');else setSelect(matched?matched.name:'__no_item__')}
+function search(){
+ var q=(el('iw_item_code').value||'').trim().toLowerCase(),box=el('iw_item_match');matched=null;
+ if(!q){box.textContent='Enter a barcode or item code.';apply();return}
+ var hits=products.filter(function(p){return String(p.barcode).toLowerCase()===q||String(p.sku).toLowerCase()===q});
+ if(!hits.length)hits=products.filter(function(p){return String(p.barcode).toLowerCase().indexOf(q)>=0||String(p.sku).toLowerCase().indexOf(q)>=0});
+ if(!hits.length){box.textContent='No matching item for "'+q+'".';apply();return}
+ matched=hits[0];
+ box.innerHTML='';var head=document.createElement('div');head.textContent='✓ '+matched.name+' · '+matched.sku+' · '+matched.barcode;box.appendChild(head);
+ hits.slice(1,6).forEach(function(p){var b=document.createElement('button');b.type='button';b.className='cand';b.textContent=p.name+' · '+p.sku+' · '+p.barcode;b.onclick=function(){matched=p;el('iw_item_code').value=p.sku;search()};box.appendChild(b)});
+ apply()}
+function setMode(m){mode=m;var t=el('iw_items_toggle');if(!t)return;t.classList.toggle('is',m==='Is');
+ t.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.mode===m);b.setAttribute('aria-pressed',b.dataset.mode===m)});
+ el('iw_items').style.display=m==='All'?'':'none';el('iw_item_code').style.display=m==='Is'?'':'none';el('iw_item_match').style.display=m==='Is'?'':'none';
+ if(m==='Is'){search();el('iw_item_code').focus()}else apply()}
+function build(){var s=el('iw_items');if(!s||el('iw_items_toggle'))return;
+ var t=document.createElement('div');t.id='iw_items_toggle';t.setAttribute('role','group');t.setAttribute('aria-label','Items filter mode');
+ t.innerHTML='<span class="thumb"></span><button type="button" data-mode="All" class="on" aria-pressed="true">All</button><button type="button" data-mode="Is" aria-pressed="false">Is</button>';
+ s.parentNode.insertBefore(t,s);
+ var inp=document.createElement('input');inp.id='iw_item_code';inp.type='text';inp.placeholder='Barcode / item code';inp.setAttribute('aria-label','Barcode or item code');inp.style.display='none';
+ var box=document.createElement('div');box.id='iw_item_match';box.style.display='none';
+ s.parentNode.insertBefore(inp,s.nextSibling);s.parentNode.insertBefore(box,inp.nextSibling);
+ t.querySelectorAll('button').forEach(function(b){b.onclick=function(){setMode(b.dataset.mode)}});
+ inp.addEventListener('input',search);
+ inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();search()}})}
+build();setTimeout(build,400);
+if(typeof openItemwise==='function'){var prev=openItemwise;openItemwise=function(){prev();setTimeout(function(){build();apply()},80)}}
+document.addEventListener('change',function(e){if(e.target&&['iw_department','iw_main_group','iw_sub_group','iw_category'].indexOf(e.target.id)>=0)setTimeout(apply,20)});
+window.iwItemsMode=function(){return mode};
+})();
+</script>
