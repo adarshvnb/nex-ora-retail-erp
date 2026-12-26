@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEX-ORA — Web ERP Platform</title>
+<title>NEX-ORA</title>
 <style>
 :root{--navy:#0B1F4B;--turq:#00D6C6;--bg:#dfeaf8;--card:rgba(255,255,255,.58);--text:#0B1F4B;--muted:#4a5a7a;--line:rgba(120,140,180,.35)}
 body.dark{--bg:#050f28;--card:rgba(18,35,78,.58);--text:#eaf2ff;--muted:#a9bce0;--line:rgba(150,175,220,.3)}
@@ -37,7 +37,7 @@ body.dark .error{color:#ffb3b3}
 .formGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 14px;align-items:end}
 @media(max-width:780px){.sidebar{width:76px;padding:16px 8px}.brand span,.navBtn .lbl,.sideFoot .who{display:none}.main{margin-left:76px;padding:18px}.posGrid{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="glass.css?v=3"></head>
+<link rel="stylesheet" href="glass.css?v=4"><script src="reporting-nav.js?v=1" defer></script></head>
 <body>
 <!-- Light/Dark toggle lives at the bottom of the sidebar; Sign Out is in the top bar -->
 
@@ -58,7 +58,7 @@ body.dark .error{color:#ffb3b3}
 
 <div id="app">
 <aside class="sidebar glass">
-<div class="brand"><svg width="40" height="40" viewBox="0 0 64 64" aria-label="NEX-ORA logo"><path d="M10 54 V10 L26 10 L44 38 V10 L54 10 V54 L38 54 L20 26 V54 Z" fill="#0B1F4B"/><path d="M20 26 L44 38 L54 54 L38 54 Z" fill="#00D6C6"/></svg><span>NEX-ORA<small>Web ERP Platform</small></span></div>
+<div class="brand"><svg width="40" height="40" viewBox="0 0 64 64" aria-label="NEX-ORA logo"><path d="M10 54 V10 L26 10 L44 38 V10 L54 10 V54 L38 54 L20 26 V54 Z" fill="#0B1F4B"/><path d="M20 26 L44 38 L54 54 L38 54 Z" fill="#00D6C6"/></svg><span>NEX-ORA<!-- tagline removed --></span></div>
 <div id="nav"></div>
 <div class="sideFoot"><p class="who">Signed in as <b id="who"></b><br><span id="whoRole"></span></p><button class="ghost" style="width:100%" onclick="toggleTheme()">Light / Dark</button></div>
 </aside>
