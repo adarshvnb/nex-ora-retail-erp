@@ -4,95 +4,119 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEX-ORA — Web ERP Platform</title>
-<meta name="description" content="NEX-ORA Web ERP Platform: retail ERP by Adarsh — POS, inventory, purchasing, accounting, HR/payroll and UAE e-invoicing.">
 <style>
-:root{--navy:#0B1F4B;--turq:#00D6C6;--bg:#eef3fb;--card:rgba(255,255,255,.62);--text:#0B1F4B;--muted:#4a5a7a}
-body.dark{--bg:#07122e;--card:rgba(20,38,80,.55);--text:#eaf2ff;--muted:#a9bce0}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(0,214,198,.35),transparent 60%),radial-gradient(800px 500px at -10% 20%,rgba(11,31,75,.35),transparent 60%),var(--bg);color:var(--text);transition:.3s}
-.glass{background:var(--card);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.45);border-radius:22px;box-shadow:0 18px 45px rgba(11,31,75,.16)}
-header{display:flex;align-items:center;gap:14px;padding:16px 5%;position:sticky;top:0;z-index:5}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:24px;letter-spacing:.5px}
-.logo small{display:block;font-size:11px;color:#00a99b;letter-spacing:2.5px;text-transform:uppercase}
-nav{margin-left:auto;display:flex;gap:18px;align-items:center}nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:14px}
-button{cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font-weight:700;background:var(--turq);color:#043b37}
-.ghost{background:transparent;border:1px solid var(--muted);color:var(--text)}
-main{padding:24px 5% 60px;max-width:1180px;margin:auto}
-.hero{padding:48px 36px;text-align:center}
-.hero h1{font-size:clamp(32px,6vw,58px);margin:12px 0}.hero p{color:var(--muted);font-size:18px;max-width:720px;margin:auto}
-.accent{color:#00a99b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:26px 0}
-.card{padding:24px}.card h3{margin:8px 0}.card p{color:var(--muted);line-height:1.55}.icon{font-size:28px}
-h2{font-size:30px;margin:42px 0 6px}.sub{color:var(--muted)}
-table{width:100%;border-collapse:collapse}.wrap{padding:10px 24px;overflow-x:auto}td,th{padding:12px 8px;border-bottom:1px solid rgba(120,140,180,.25);text-align:left}
-.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:20px}
-.login{padding:28px}.login label{font-size:13px;font-weight:700}.login input{width:100%;padding:12px 14px;margin:6px 0 16px;border-radius:12px;border:1px solid rgba(120,140,180,.4);background:rgba(255,255,255,.7);font-size:15px}
-.note{font-size:13px;color:var(--muted);margin-top:12px}
-.dash{padding:24px}.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kpi{padding:16px;border-radius:16px;background:linear-gradient(135deg,rgba(0,214,198,.25),rgba(11,31,75,.08))}
-.kpi b{font-size:22px;display:block}.kpi span{color:var(--muted);font-size:13px}
-.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:18px}.bar{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--turq),var(--navy))}
-footer{text-align:center;color:var(--muted);padding:30px 5%}
-@media(max-width:640px){nav a{display:none}}
+:root{--navy:#0B1F4B;--turq:#00D6C6;--bg:#dfeaf8;--card:rgba(255,255,255,.58);--text:#0B1F4B;--muted:#4a5a7a;--line:rgba(120,140,180,.35)}
+body.dark{--bg:#050f28;--card:rgba(18,35,78,.58);--text:#eaf2ff;--muted:#a9bce0;--line:rgba(150,175,220,.3)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:radial-gradient(900px 520px at 88% -10%,rgba(0,214,198,.45),transparent 60%),radial-gradient(820px 540px at -10% 15%,rgba(11,31,75,.5),transparent 62%),var(--bg);transition:.3s;overflow-x:hidden}
+.glass{background:var(--card);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.5);border-radius:24px;box-shadow:0 20px 50px rgba(11,31,75,.2)}
+button{cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font-weight:700;background:var(--turq);color:#043b37;font-size:14px}
+button:hover{filter:brightness(1.06)}.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+input,select{width:100%;padding:12px 14px;margin:6px 0 14px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.72);color:#0B1F4B;font-size:15px}
+label{font-size:13px;font-weight:700}.error{display:none;background:rgba(255,70,70,.16);border:1px solid rgba(220,40,40,.5);color:#c81e1e;padding:11px 14px;border-radius:13px;margin:0 0 14px;font-weight:600;font-size:14px}
+body.dark .error{color:#ffb3b3}
+#loginView{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative}
+.blurLogo{position:absolute;width:min(72vmin,620px);height:min(72vmin,620px);opacity:.5;filter:blur(26px) saturate(1.4);pointer-events:none}
+.loginCard{position:relative;width:min(420px,100%);padding:38px 34px;text-align:center}
+.loginCard form{text-align:left;margin-top:22px}.loginCard h1{margin:10px 0 2px;font-size:34px;letter-spacing:.5px}
+.tag{color:#00a99b;letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:800}
+.hint{color:var(--muted);font-size:13px;line-height:1.5}.themeBtn{position:absolute;top:18px;right:18px;z-index:3}
+#app{display:none;min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:238px;padding:22px 16px;border-radius:0;display:flex;flex-direction:column;gap:6px;z-index:4;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;padding:4px 8px 18px}.brand small{display:block;font-size:9px;color:#00a99b;letter-spacing:2.4px;text-transform:uppercase}
+.navBtn{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border-radius:13px;padding:11px 14px}
+.navBtn.active{background:linear-gradient(90deg,rgba(0,214,198,.4),rgba(0,214,198,.12));box-shadow:inset 0 0 0 1px rgba(0,214,198,.45)}
+.sideFoot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.main{margin-left:238px;padding:28px;max-width:1220px}.topbar{display:flex;align-items:center;gap:14px;margin-bottom:20px}.topbar h2{margin:0;font-size:30px}.topbar .sp{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.card{padding:22px}.card h3{margin:6px 0}.card p{color:var(--muted);line-height:1.55}
+.kpi b{font-size:27px;display:block}.kpi span{color:var(--muted);font-size:13px}
+.panel{padding:22px;margin-top:18px;overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}td,th{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.badge{padding:3px 10px;border-radius:999px;background:rgba(0,214,198,.25);font-size:12px;font-weight:700}.low{background:rgba(255,90,90,.22);color:#c81e1e}
+.posGrid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.prod{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.prod button{height:auto;border-radius:17px;padding:16px;text-align:left;background:rgba(255,255,255,.55);color:var(--text);border:1px solid var(--line)}
+.prod small{display:block;color:var(--muted);margin-top:5px}.total{font-size:20px;font-weight:800}.ok{color:#00897c;font-weight:700}
+.formGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 14px;align-items:end}
+@media(max-width:780px){.sidebar{width:76px;padding:16px 8px}.brand span,.navBtn .lbl,.sideFoot .who{display:none}.main{margin-left:76px;padding:18px}.posGrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="glass" style="border-radius:0">
-<div class="logo">
-<svg width="46" height="46" viewBox="0 0 64 64" role="img" aria-label="NEX-ORA ribbon N logo"><path d="M10 54 V10 L26 10 L44 38 V10 L54 10 V54 L38 54 L20 26 V54 Z" fill="#0B1F4B"/><path d="M20 26 L44 38 L54 54 L38 54 Z" fill="#00D6C6" opacity=".92"/><path d="M10 10 L26 10 L20 26 L10 20 Z" fill="#00D6C6"/></svg>
-<span>NEX-ORA<small>Web ERP Platform</small></span>
-</div>
-<nav><a href="#features">Features</a><a href="#modules">Modules</a><a href="#demo">Demo</a><button class="ghost" onclick="document.body.classList.toggle('dark')">Light / Dark</button></nav>
-</header>
-<main>
-<section class="hero glass">
-<svg width="96" height="96" viewBox="0 0 64 64" role="img" aria-label="NEX-ORA ribbon N logo"><path d="M10 54 V10 L26 10 L44 38 V10 L54 10 V54 L38 54 L20 26 V54 Z" fill="#0B1F4B"/><path d="M20 26 L44 38 L54 54 L38 54 Z" fill="#00D6C6" opacity=".92"/><path d="M10 10 L26 10 L20 26 L10 20 Z" fill="#00D6C6"/></svg>
-<h1>Retail ERP, <span class="accent">beautifully connected.</span></h1>
-<p>NEX-ORA brings POS, inventory, purchasing, accounting, customers, HR and UAE e-invoicing together in one liquid-glass web platform. A retail ERP project by Adarsh.</p>
-<p style="margin-top:22px"><a href="#demo"><button>View demo</button></a> <a href="https://github.com/adarshvnb/nex-ora-retail-erp"><button class="ghost">GitHub repository</button></a></p>
-</section>
-<h2 id="features">Features</h2><p class="sub">Everything a UAE retail business needs, in light and dark liquid-glass design.</p>
-<div class="grid">
-<div class="card glass"><div class="icon">🔐</div><h3>Login &amp; user management</h3><p>Admin panel with roles and permissions for managers, cashiers, accountants, storekeepers and HR.</p></div>
-<div class="card glass"><div class="icon">🧾</div><h3>POS with 5% VAT</h3><p>Fast barcode checkout, discounts, multiple payment methods and UAE VAT on every tax invoice.</p></div>
-<div class="card glass"><div class="icon">📦</div><h3>Inventory</h3><p>Barcodes, categories, stock levels, reorder points and automatic low-stock alerts.</p></div>
-<div class="card glass"><div class="icon">🛒</div><h3>Purchasing</h3><p>Local purchase orders (LPO), goods received notes (GRN) and supplier invoice matching.</p></div>
-<div class="card glass"><div class="icon">📊</div><h3>Accounting</h3><p>Journals, VAT return summary, profit &amp; loss, balance sheet and trial balance.</p></div>
-<div class="card glass"><div class="icon">👥</div><h3>HR &amp; payroll</h3><p>Employees, attendance, leave, monthly payroll and WPS salary file generation.</p></div>
-<div class="card glass"><div class="icon">🌐</div><h3>UAE e-invoicing</h3><p>Peppol-based e-invoicing with three-way matching of LPO, GRN and supplier invoice.</p></div>
-<div class="card glass"><div class="icon">📈</div><h3>Reports &amp; dashboard</h3><p>Sales, ageing, inventory valuation and VAT reports with a live KPI dashboard.</p></div>
-</div>
-<h2 id="modules">Modules</h2><p class="sub">One platform, connected end to end.</p>
-<div class="wrap glass"><table>
-<tr><th>Module</th><th>Purpose</th></tr>
-<tr><td>Dashboard</td><td>KPIs, charts and alerts</td></tr>
-<tr><td>POS &amp; Sales</td><td>Checkout, quotations, invoices and returns</td></tr>
-<tr><td>Inventory</td><td>Products, barcodes and stock control</td></tr>
-<tr><td>Purchasing</td><td>LPO, GRN and supplier invoices</td></tr>
-<tr><td>Accounting</td><td>VAT, P&amp;L and financial statements</td></tr>
-<tr><td>Customers</td><td>Profiles, credit limits and statements</td></tr>
-<tr><td>HR &amp; Payroll</td><td>Employees, payroll and WPS</td></tr>
-<tr><td>E-invoicing</td><td>Peppol submission and three-way matching</td></tr>
-</table></div>
-<h2 id="demo">Demo preview</h2><p class="sub">Illustrative mock screens with generic sample data.</p>
-<div class="demo">
-<form class="login glass" onsubmit="event.preventDefault();document.getElementById('msg').textContent='Demo only — this mock login does not sign you in.'">
-<h3>Sign in to NEX-ORA</h3>
-<label>Username</label><input value="admin" autocomplete="off">
-<label>Password</label><input type="password" value="demo-password" autocomplete="off">
-<button type="submit" style="width:100%">Sign in (demo)</button>
-<p class="note" id="msg">Demo mock — sample account: admin. No real credentials are used or stored.</p>
+<button class="ghost themeBtn" onclick="toggleTheme()">Light / Dark</button>
+
+<section id="loginView">
+<svg class="blurLogo" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54 V10 L26 10 L44 38 V10 L54 10 V54 L38 54 L20 26 V54 Z" fill="#0B1F4B"/><path d="M20 26 L44 38 L54 54 L38 54 Z" fill="#00D6C6"/><path d="M10 10 L26 10 L20 26 L10 20 Z" fill="#00D6C6"/></svg>
+<div class="loginCard glass">
+<svg width="84" height="84" viewBox="0 0 64 64" role="img" aria-label="NEX-ORA ribbon N logo"><path d="M10 54 V10 L26 10 L44 38 V10 L54 10 V54 L38 54 L20 26 V54 Z" fill="#0B1F4B"/><path d="M20 26 L44 38 L54 54 L38 54 Z" fill="#00D6C6" opacity=".94"/><path d="M10 10 L26 10 L20 26 L10 20 Z" fill="#00D6C6"/></svg>
+<h1>NEX-ORA</h1><div class="tag">Web ERP Platform</div>
+<form id="loginForm">
+<p class="error" id="loginError">Invalid user ID or password. Please try again.</p>
+<label for="uid">User ID</label><input id="uid" autocomplete="username" placeholder="Enter user ID" required>
+<label for="pwd">Password</label><input id="pwd" type="password" autocomplete="current-password" placeholder="Enter password" required>
+<button type="submit" style="width:100%;padding:13px">Sign in</button>
+<p class="hint" style="text-align:center">Retail ERP by Adarsh</p>
 </form>
-<section class="dash glass">
-<h3>Dashboard preview</h3>
-<div class="kpis">
-<div class="kpi"><span>Today's sales</span><b>AED 12,480</b></div>
-<div class="kpi"><span>Gross profit</span><b>AED 3,920</b></div>
-<div class="kpi"><span>Low-stock items</span><b>14</b></div>
-<div class="kpi"><span>VAT payable</span><b>AED 2,310</b></div>
 </div>
-<div class="bars"><div class="bar" style="height:35%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:45%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:62%"></div><div class="bar" style="height:88%"></div><div class="bar" style="height:100%"></div></div>
-<p class="note">Weekly sales trend (sample data). Pending LPOs: 3 · Receivables: AED 18,750</p>
 </section>
-</div>
+
+<div id="app">
+<aside class="sidebar glass">
+<div class="brand"><svg width="40" height="40" viewBox="0 0 64 64" aria-label="NEX-ORA logo"><path d="M10 54 V10 L26 10 L44 38 V10 L54 10 V54 L38 54 L20 26 V54 Z" fill="#0B1F4B"/><path d="M20 26 L44 38 L54 54 L38 54 Z" fill="#00D6C6"/></svg><span>NEX-ORA<small>Web ERP Platform</small></span></div>
+<div id="nav"></div>
+<div class="sideFoot"><p class="who">Signed in as <b id="who"></b><br><span id="whoRole"></span></p><button class="ghost" style="width:100%" onclick="logout()">Logout</button></div>
+</aside>
+<main class="main">
+<div class="topbar"><h2 id="pageTitle">Dashboard</h2><div class="sp"></div><span class="badge" id="clock"></span></div>
+<div id="content"></div>
 </main>
-<footer>NEX-ORA Web ERP Platform · Retail ERP project by Adarsh · Navy #0B1F4B · Turquoise #00D6C6</footer>
+</div>
+
+<script>
+var MODULES=[['Dashboard','🏠'],['POS','🧾'],['Sales','🛍️'],['Inventory','📦'],['Purchase','🛒'],['Accounting','📊'],['E-Invoicing','🌐'],['Customers','👥'],['HR','🧑‍💼'],['Payroll','💰'],['Reports','📈'],['Users','🔐']];
+var products=[
+{id:1,sku:'SKU-1001',barcode:'629100100001',name:'Basmati Rice 5kg',cat:'Grocery',price:32.50,cost:24,stock:120,reorder:30},
+{id:2,sku:'SKU-1002',barcode:'629100100002',name:'Sunflower Oil 1.5L',cat:'Grocery',price:18.75,cost:13.5,stock:64,reorder:24},
+{id:3,sku:'SKU-1003',barcode:'629100100003',name:'Full Cream Milk 1L',cat:'Dairy',price:6.50,cost:4.6,stock:18,reorder:40},
+{id:4,sku:'SKU-1004',barcode:'629100100004',name:'Brown Bread',cat:'Bakery',price:5.25,cost:3.4,stock:42,reorder:20},
+{id:5,sku:'SKU-1005',barcode:'629100100005',name:'Chicken Breast 1kg',cat:'Meat',price:27.90,cost:20,stock:35,reorder:15},
+{id:6,sku:'SKU-1006',barcode:'629100100006',name:'Orange Juice 1L',cat:'Beverages',price:9.95,cost:6.8,stock:9,reorder:25},
+{id:7,sku:'SKU-1007',barcode:'629100100007',name:'Laundry Detergent 3kg',cat:'Household',price:41.00,cost:30,stock:28,reorder:10},
+{id:8,sku:'SKU-1008',barcode:'629100100008',name:'Shampoo 400ml',cat:'Personal Care',price:22.50,cost:15,stock:51,reorder:18}];
+var sales=[{no:'INV-1001',customer:'Walk-in Customer',date:'Today',total:148.20,method:'Card',status:'Completed'},{no:'INV-1002',customer:'Al Noor Trading',date:'Today',total:1260.00,method:'Credit',status:'Completed'},{no:'INV-1003',customer:'Walk-in Customer',date:'Yesterday',total:86.45,method:'Cash',status:'Completed'}];
+var cart=[],billSeq=1004,currentUser=null,currentModule='Dashboard';
+function money(n){return 'AED '+n.toFixed(2)}
+function seedUsers(){var u=[];try{u=JSON.parse(localStorage.getItem('nexora_users')||'[]')}catch(e){u=[]}if(!u.some(function(x){return x.id==='admin'})){u.unshift({id:'admin',name:'Administrator',password:'administrator',role:'Admin'});localStorage.setItem('nexora_users',JSON.stringify(u))}return u}
+function getUsers(){return seedUsers()}
+function saveUsers(u){localStorage.setItem('nexora_users',JSON.stringify(u))}
+function toggleTheme(){document.body.classList.toggle('dark');localStorage.setItem('nexora_theme',document.body.classList.contains('dark')?'dark':'light')}
+if(localStorage.getItem('nexora_theme')==='dark')document.body.classList.add('dark');
+document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();var id=document.getElementById('uid').value.trim(),pw=document.getElementById('pwd').value;var user=getUsers().find(function(x){return x.id===id&&x.password===pw});if(!user){document.getElementById('loginError').style.display='block';return}document.getElementById('loginError').style.display='none';currentUser=user;sessionStorage.setItem('nexora_session',user.id);showApp()});
+function showApp(){document.getElementById('loginView').style.display='none';document.getElementById('app').style.display='block';document.getElementById('who').textContent=currentUser.name+' ('+currentUser.id+')';document.getElementById('whoRole').textContent=currentUser.role;renderNav();openModule('Dashboard')}
+function logout(){sessionStorage.removeItem('nexora_session');currentUser=null;cart=[];document.getElementById('app').style.display='none';document.getElementById('loginView').style.display='flex';document.getElementById('pwd').value=''}
+function renderNav(){document.getElementById('nav').innerHTML=MODULES.map(function(m){return '<button class="navBtn'+(m[0]===currentModule?' active':'')+'" onclick="openModule(\''+m[0]+'\')">'+m[1]+' <span class="lbl">'+m[0]+'</span></button>'}).join('')}
+function openModule(m){currentModule=m;document.getElementById('pageTitle').textContent=m;renderNav();var c=document.getElementById('content');
+if(m==='Dashboard')c.innerHTML=dashboard();else if(m==='POS')c.innerHTML=pos();else if(m==='Inventory')c.innerHTML=inventory();else if(m==='Sales')c.innerHTML=tablePage('Recent sales invoices',sales.map(function(s){return[s.no,s.customer,s.date,money(s.total),s.method,s.status]}),['Invoice','Customer','Date','Total (incl. 5% VAT)','Payment','Status']);else if(m==='Users')c.innerHTML=usersPage();else c.innerHTML=generic(m);}
+function dashboard(){var low=products.filter(function(p){return p.stock<=p.reorder}).length;var today=sales.reduce(function(a,s){return a+s.total},0);return '<div class="grid">'+kpi("Today's sales",money(today))+kpi('Bills today',sales.length)+kpi('Products in stock',products.length)+kpi('Low-stock alerts',low)+kpi('VAT payable (5%)',money(today*5/105))+kpi('Receivables',money(18750))+'</div><div class="panel glass"><h3>Welcome, '+currentUser.name+'</h3><p style="color:var(--muted)">Use POS to create a bill, Inventory to check stock and barcodes, and Users (admin) to create logins. Sample data is shown throughout.</p></div>'}
+function kpi(l,v){return '<div class="card glass kpi"><span>'+l+'</span><b>'+v+'</b></div>'}
+function pos(){return '<div class="posGrid"><div class="card glass"><h3>Products — tap to add to bill</h3><div class="prod">'+products.map(function(p){return '<button onclick="addToCart('+p.id+')"><b>'+p.name+'</b><small>'+p.barcode+' · Stock '+p.stock+'</small><small>'+money(p.price)+'</small></button>'}).join('')+'</div></div><div class="card glass"><h3>Current bill</h3><div id="cartBox">'+cartHtml()+'</div></div></div>'}
+function cartHtml(){if(!cart.length)return '<p style="color:var(--muted)">No items yet. Add products to start a bill.</p>';var sub=cart.reduce(function(a,i){return a+i.price*i.qty},0),vat=sub*0.05;return '<table><tr><th>Item</th><th>Qty</th><th>Amount</th><th></th></tr>'+cart.map(function(i,x){return '<tr><td>'+i.name+'</td><td>'+i.qty+'</td><td>'+money(i.price*i.qty)+'</td><td><button class="ghost" onclick="removeLine('+x+')">Remove</button></td></tr>'}).join('')+'</table><p>Subtotal: '+money(sub)+'<br>VAT 5%: '+money(vat)+'</p><p class="total">Total: '+money(sub+vat)+'</p><button style="width:100%;padding:13px" onclick="checkout()">Complete bill</button> <p id="billMsg" class="ok"></p>'}
+function addToCart(id){var p=products.find(function(x){return x.id===id});var line=cart.find(function(x){return x.id===id});if(line){if(line.qty>=p.stock){alert('Not enough stock for '+p.name);return}line.qty++}else cart.push({id:p.id,name:p.name,price:p.price,qty:1});document.getElementById('cartBox').innerHTML=cartHtml()}
+function removeLine(x){cart.splice(x,1);document.getElementById('cartBox').innerHTML=cartHtml()}
+function checkout(){var sub=cart.reduce(function(a,i){return a+i.price*i.qty},0),total=sub*1.05;cart.forEach(function(i){var p=products.find(function(x){return x.id===i.id});p.stock-=i.qty});var no='INV-'+(billSeq++);sales.unshift({no:no,customer:'Walk-in Customer',date:'Today',total:total,method:'Cash',status:'Completed'});cart=[];document.getElementById('cartBox').innerHTML='<p class="ok">Bill '+no+' completed — '+money(total)+' (incl. 5% VAT). Stock updated.</p><button onclick="openModule(\'POS\')">New bill</button>'}
+function inventory(){return '<div class="panel glass" style="margin-top:0"><h3>Inventory list</h3><table><tr><th>SKU</th><th>Barcode</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th></tr>'+products.map(function(p){var low=p.stock<=p.reorder;return '<tr><td>'+p.sku+'</td><td>'+p.barcode+'</td><td>'+p.name+'</td><td>'+p.cat+'</td><td>'+money(p.price)+'</td><td>'+p.stock+'</td><td><span class="badge'+(low?' low':'')+'">'+(low?'Low stock':'In stock')+'</span></td></tr>'}).join('')+'</table></div>'}
+function tablePage(title,rows,heads){return '<div class="panel glass" style="margin-top:0"><h3>'+title+'</h3><table><tr>'+heads.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+v+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'}
+function generic(m){var data={
+'Purchase':[['LPO-501','Fresh Foods LLC','AED 4,820.00','Approved'],['LPO-502','Daily Goods Trading','AED 2,145.50','GRN received'],['LPO-503','Care Supplies Co.','AED 980.00','Draft']],
+'Accounting':[['Sales revenue','AED 48,290.00','Credit'],['Cost of goods sold','AED 31,640.00','Debit'],['Output VAT 5%','AED 2,299.52','Credit'],['Net profit (P&L)','AED 9,415.00','—']],
+'E-Invoicing':[['INV-1002','Al Noor Trading','Peppol · PINT AE','Accepted'],['SUP-7781','Fresh Foods LLC','LPO + GRN + invoice','Matched'],['SUP-7782','Daily Goods Trading','LPO + GRN + invoice','Mismatch']],
+'Customers':[['CUST-001','Al Noor Trading','AED 12,400.00','AED 5,260.00'],['CUST-002','City Mart','AED 8,000.00','AED 1,940.00'],['CUST-003','Walk-in Customer','—','AED 0.00']],
+'HR':[['EMP-001','Sample Employee A','Sales','Active'],['EMP-002','Sample Employee B','Warehouse','Active'],['EMP-003','Sample Employee C','Accounts','On leave']],
+'Payroll':[['EMP-001','Sample Employee A','AED 4,500.00','WPS file generated'],['EMP-002','Sample Employee B','AED 3,800.00','WPS file generated'],['EMP-003','Sample Employee C','AED 5,200.00','Pending']],
+'Reports':[['Daily sales','Today','AED 12,480.00','Ready'],['VAT return summary','This quarter','AED 2,310.00 payable','Ready'],['Inventory valuation','Current stock','AED 96,540.00','Ready'],['Receivables ageing','Outstanding','AED 18,750.00','Ready']]};
+var heads={'Purchase':['LPO','Supplier','Total','Status'],'Accounting':['Account','Amount','Type'],'E-Invoicing':['Document','Partner','Channel / match','Status'],'Customers':['Code','Customer','Credit limit','Balance'],'HR':['Code','Employee','Department','Status'],'Payroll':['Code','Employee','Net salary','WPS status'],'Reports':['Report','Period','Value','Status']};
+return tablePage(m+' — sample data',data[m]||[],heads[m]||['Item','Detail','Value','Status'])}
+function usersPage(){var users=getUsers();var form=currentUser.role==='Admin'?'<div class="panel glass"><h3>Create user (admin)</h3><form onsubmit="createUser(event)"><div class="formGrid"><div><label>User ID</label><input id="nuId" required placeholder="e.g. cashier1"></div><div><label>Full name</label><input id="nuName" required placeholder="Full name"></div><div><label>Password</label><input id="nuPw" required placeholder="Password"></div><div><label>Role</label><select id="nuRole"><option>Cashier</option><option>Manager</option><option>Accountant</option><option>Storekeeper</option><option>HR</option><option>Admin</option></select></div></div><button type="submit">Create user</button> <span id="userMsg" class="ok"></span></form><p style="color:var(--muted);font-size:13px">Created users are saved in this browser (localStorage) and can sign in on this page.</p></div>':'<div class="panel glass"><p>Only an admin can create users.</p></div>';return tablePage('Users',users.map(function(u){return[u.id,u.name,u.role]}),['User ID','Name','Role'])+form}
+function createUser(e){e.preventDefault();var id=document.getElementById('nuId').value.trim(),users=getUsers();if(users.some(function(u){return u.id===id})){document.getElementById('userMsg').textContent='That user ID already exists.';return}users.push({id:id,name:document.getElementById('nuName').value.trim(),password:document.getElementById('nuPw').value,role:document.getElementById('nuRole').value});saveUsers(users);openModule('Users');document.getElementById('userMsg').textContent='User '+id+' created.'}
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleString('en-GB')}tick();setInterval(tick,30000);
+seedUsers();
+var saved=sessionStorage.getItem('nexora_session');if(saved){var u=getUsers().find(function(x){return x.id===saved});if(u){currentUser=u;showApp()}}
+</script>
 </body>
 </html>
