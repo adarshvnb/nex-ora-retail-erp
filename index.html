@@ -119,7 +119,7 @@ seedUsers();
 var saved=sessionStorage.getItem('nexora_session');if(saved){var u=getUsers().find(function(x){return x.id===saved});if(u){currentUser=u;showApp()}}
 </script>
 <style>
-/* DASHBOARD & MIS */
+/* DASHBOARD & Reporting & Analytics */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:14px 0} .misSection{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
 .tableWrap{overflow-x:auto}.misChev{float:right;opacity:.75}
 .misGroup{margin-left:10px;width:calc(100% - 10px);font-weight:700}
@@ -131,7 +131,7 @@ var saved=sessionStorage.getItem('nexora_session');if(saved){var u=getUsers().fi
 @media(max-width:640px){.misBarRow{grid-template-columns:92px 1fr 82px}}
 </style>
 <script>
-/* ===== DASHBOARD & MIS =====
+/* ===== DASHBOARD & Reporting & Analytics =====
    Expandable submenu, one group under another:
    Dashboards: Management, Branch, Department
    Reports: Daily Summary, Exception, Audit
@@ -301,7 +301,7 @@ var misRenderNav=renderNav;
 renderNav=function(){
  misRenderNav();
  var nav=document.getElementById('nav');if(!nav||!currentUser)return;
- var h='<div class="misSection"><button class="navBtn" onclick="misToggle(\'section\')">&#128202; MIS <span class="misChev">'+(misOpen.section?'&#9662;':'&#9656;')+'</span></button>';
+ var h='<div class="misSection"><button class="navBtn" onclick="misToggle(\'section\')">&#128202; Reporting & Analytics <span class="misChev">'+(misOpen.section?'&#9662;':'&#9656;')+'</span></button>';
  if(misOpen.section){
   MIS.forEach(function(g){
    h+='<button class="navBtn misGroup" onclick="misToggle(\''+g[0]+'\')">'+g[0]+' <span class="misChev">'+(misOpen[g[0]]?'&#9662;':'&#9656;')+'</span></button>';
@@ -341,7 +341,7 @@ body.dark .brand svg{border-radius:22%;padding:4px}
 })();
 </script>
 <style>
-/* Brighter ribbon N in dark mode + MIS labels on narrow screens */
+/* Brighter ribbon N in dark mode + Reporting & Analytics labels on narrow screens */
 body.dark .loginCard svg [fill="#0B1F4B"],body.dark .brand svg [fill="#0B1F4B"],body.dark .loginCard svg [fill="#0b1f4b"],body.dark .brand svg [fill="#0b1f4b"]{fill:#3570ff}
 body.dark .loginCard svg stop[stop-color="#0B1F4B"],body.dark .brand svg stop[stop-color="#0B1F4B"]{stop-color:#3570ff}
 body.dark .loginCard svg [fill="#00D6C6"],body.dark .brand svg [fill="#00D6C6"]{fill:#00f2df}
@@ -355,7 +355,7 @@ body.dark .loginCard svg [fill="#00D6C6"],body.dark .brand svg [fill="#00D6C6"]{
 </html>
 
 <style>
-/* ===== macOS motion + Itemwise (MIS > Sales Analysis) ===== */
+/* ===== macOS motion + Itemwise (Reporting & Analytics > Sales Analysis) ===== */
 :root{--iw-spring:cubic-bezier(.22,1.35,.36,1);--iw-ease:cubic-bezier(.25,.9,.3,1)}
 button,.navBtn,.card,input,select,textarea,a{transition:transform .28s var(--iw-ease),background-color .28s var(--iw-ease),color .28s var(--iw-ease),border-color .28s,box-shadow .32s var(--iw-ease),opacity .28s}
 button:hover{transform:translateY(-1px)}button:active{transform:scale(.965);transition-duration:.08s}
@@ -430,7 +430,7 @@ function field(f,i){var id='iw_'+slug(f[0]);var opts='<option>All</option>'+f[1]
 var ov=document.createElement('div');ov.className='iwOverlay';ov.id='iwOverlay';
 ov.innerHTML='<div class="iwWin" role="dialog" aria-modal="true" aria-label="Itemwise sales analysis">'
 +'<div class="iwBar"><div class="iwLights"><button class="iwLight iwRed" id="iwClose" title="Close" aria-label="Close"></button><button class="iwLight iwYellow" id="iwMin" title="Minimise" aria-label="Minimise"></button><button class="iwLight iwGreen" id="iwMax" title="Maximise" aria-label="Maximise"></button></div>'
-+'<div><div class="iwTitle">Itemwise</div><div class="iwSub">MIS &rsaquo; Sales Analysis &rsaquo; Itemwise &mdash; choose filters, then Next or Preview</div></div></div>'
++'<div><div class="iwTitle">Itemwise</div><div class="iwSub">Reporting & Analytics &rsaquo; Sales Analysis &rsaquo; Itemwise &mdash; choose filters, then Next or Preview</div></div></div>'
 +'<div class="iwBody"><div id="iwFilters"><div class="iwGrid"><div class="iwCol"><h4>Selection</h4>'
 +'<div class="iwField"><label for="iwDateMode">Date</label><div class="iwDates"><select id="iwDateMode"><option>All</option><option>Custom</option></select><input type="date" id="iwFrom" value="2026-12-01" disabled aria-label="From date"><input type="date" id="iwTo" value="2026-12-26" disabled aria-label="To date"></div></div>'
 +L.map(field).join('')+'</div><div class="iwCol"><h4>Analysis</h4>'+R.map(function(f,i){return field(f,i+L.length)}).join('')+'</div></div>'
@@ -442,7 +442,7 @@ document.body.appendChild(ov);
 var win=ov.querySelector('.iwWin'),filters=ov.querySelector('#iwFilters'),report=ov.querySelector('#iwReport'),prev=ov.querySelector('#iwPrev');
 function openIW(){ov.classList.remove('closing');win.classList.remove('min');showFilters();requestAnimationFrame(function(){ov.classList.add('open')})}
 function closeIW(){ov.classList.add('closing');setTimeout(function(){ov.classList.remove('open','closing')},300)}
-function showFilters(){report.classList.remove('show');filters.style.display='';prev.disabled=true;ov.querySelector('.iwSub').textContent='MIS \u203a Sales Analysis \u203a Itemwise \u2014 choose filters, then Next or Preview'}
+function showFilters(){report.classList.remove('show');filters.style.display='';prev.disabled=true;ov.querySelector('.iwSub').textContent='Reporting & Analytics \u203a Sales Analysis \u203a Itemwise \u2014 choose filters, then Next or Preview'}
 function rows(){var all=L.concat(R),out=[];for(var i=0;i<Math.max(48,products.length);i++){var p=products[i%products.length],v=Math.floor(i/products.length),r={date:'2026-12-'+String(2+((i*3)%24)).padStart(2,'0'),sku:p.sku,name:p.name,price:p.price,trans:(i%7===6?'Sales Return':'Sales'),batch:i%3!==0,serial:i%4!==0,autoGrn:i%2===0};all.forEach(function(f,fi){if(f[0]==='Items')r[f[0]]=p.name;else if(f[0]==='Group')r[f[0]]=p.cat;else if(f[0]==='Main Group')r[f[0]]=p.mainGroup||p.cat;else if(f[0]==='Sub Group')r[f[0]]=p.subGroup||p.cat;else r[f[0]]=f[1][(i+v+fi)%f[1].length]});r.qty=(3+((i*5)%18))*(r.trans==='Sales Return'?-1:1);r.gross=r.qty*p.price;r.disc=r.gross*((i%4)*0.025);r.tax=(r.gross-r.disc)*(r.Tax==='VAT 5%'?0.05:0);r.net=r.gross-r.disc+r.tax;out.push(r)}return out}
 function money(n){return n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}
 var lastRows=[];
@@ -477,7 +477,7 @@ try{if(currentUser&&typeof renderNav==='function')renderNav()}catch(e){}
 <style>body.dark .iwBtn{background:rgba(255,255,255,.13);color:#eef6ff}body.dark .iwBtn.primary{background:linear-gradient(180deg,#2ea3ff,#0a6cff);color:#fff}body.dark .iwFoot{background:rgba(255,255,255,.04)}body.dark .iwCheck{background:rgba(255,255,255,.09)}.iwField select,.iwField input,.iwDates>*{min-width:0}.iwDates{grid-template-columns:82px 1fr 1fr}@media(max-width:560px){.iwField{grid-template-columns:96px 1fr}.iwBody{padding:14px 12px 6px}.iwBtn{padding:9px 14px}}</style>
 
 <script>
-/* Category tree: Main Group > Sub Group. Used by Itemwise filter, Inventory and MIS Category analysis. */
+/* Category tree: Main Group > Sub Group. Used by Itemwise filter, Inventory and Reporting & Analytics Category analysis. */
 var CATEGORY_TREE={
 'Food':['Grocery Food','Staples','Roastery','Bakery','Chilled & Dairy','Frozen Foods'],
 'Fresh':['Fruits & Vegetables','Fish & Seafood','Butchery','Delicatessen','Hot Food'],
@@ -521,6 +521,6 @@ return '<div class="panel glass" style="margin-top:0"><h3>Inventory list</h3>'
 +'<span class="badge">'+rows.length+' items</span></div>'
 +'<table><tr><th>SKU</th><th>Item</th><th>Main Group</th><th>Sub Group</th><th>Price</th><th>Stock</th><th>Status</th></tr>'
 +rows.map(function(p){var low=p.stock<=p.reorder;return '<tr><td>'+p.sku+'</td><td>'+p.name+'</td><td>'+(p.mainGroup||'')+'</td><td>'+(p.subGroup||p.cat)+'</td><td>'+money(p.price)+'</td><td>'+p.stock+'</td><td><span class="badge">'+(low?'Low stock':'In stock')+'</span></td></tr>'}).join('')+'</table></div>'}
-/* MIS Category analysis: aggregate by Main Group > Sub Group. */
+/* Reporting & Analytics Category analysis: aggregate by Main Group > Sub Group. */
 function misCats(){var by={};products.forEach(function(p){var key=(p.mainGroup||'Uncategorised')+' \u203a '+(p.subGroup||p.cat);var c=by[key]||(by[key]={cat:key,main:p.mainGroup||'',sub:p.subGroup||p.cat,qty:0,sales:0,profit:0,stock:0,value:0,skus:0});var q=Math.max(5,Math.round(p.stock*0.6));c.qty+=q;c.sales+=q*p.price;c.profit+=q*(p.price-p.cost);c.stock+=p.stock;c.value+=p.stock*p.cost;c.skus++});return Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return b.sales-a.sales})}
 </script>
