@@ -701,10 +701,10 @@ function setMode(m){mode=m;var t=el('iw_items_toggle');if(!t)return;t.classList.
 function build(){var s=el('iw_items');if(!s||el('iw_items_toggle'))return;
  var t=document.createElement('div');t.id='iw_items_toggle';t.setAttribute('role','group');t.setAttribute('aria-label','Items filter mode');
  t.innerHTML='<span class="thumb"></span><button type="button" data-mode="All" class="on" aria-pressed="true">All</button><button type="button" data-mode="Is" aria-pressed="false">Is</button>';
- s.parentNode.insertBefore(t,s);
+ var wrap=document.createElement('div');s.parentNode.insertBefore(wrap,s);wrap.appendChild(t);wrap.appendChild(s);
  var inp=document.createElement('input');inp.id='iw_item_code';inp.type='text';inp.placeholder='Barcode / item code';inp.setAttribute('aria-label','Barcode or item code');inp.style.display='none';
  var box=document.createElement('div');box.id='iw_item_match';box.style.display='none';
- s.parentNode.insertBefore(inp,s.nextSibling);s.parentNode.insertBefore(box,inp.nextSibling);
+ wrap.appendChild(inp);wrap.appendChild(box);
  t.querySelectorAll('button').forEach(function(b){b.onclick=function(){setMode(b.dataset.mode)}});
  inp.addEventListener('input',search);
  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();search()}})}
