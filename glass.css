@@ -70,3 +70,19 @@ body.dark .badge,body.dark .chip,body.dark .pill{background:rgba(255,255,255,.12
 @media (prefers-reduced-transparency:reduce){
   .glass,.card,.sidebar,.topbar,.loginCard,.prod,body .iwWin,body .nexImpWin{background:var(--glass-strong)!important}
 }
+
+/* Login view, raised brand name (tagline removed in markup), chrome buttons. */
+#loginView{background:transparent!important}
+#loginView .blurLogo{width:min(88vw,860px)!important;opacity:.62!important;filter:blur(30px) saturate(1.5) drop-shadow(0 0 90px rgba(255,170,80,.65))!important}
+.loginCard{padding-top:22px!important}
+.loginCard .logoMark{margin-bottom:-8px}
+.loginCard h1.brandName{margin:2px 0 18px!important;transform:translateY(-6px)}
+.loginCard .tag{display:none!important}
+.brand{padding-top:6px}
+.topbar{border-radius:18px;margin:14px 14px 0;padding:12px 16px!important}
+.topbar .signOutBtn{white-space:nowrap}
+.sidebar{border-radius:0 22px 22px 0}
+.sideFoot{margin-top:auto}
+.sideFoot button{width:100%}
+.raCard,.iwCard{background:linear-gradient(145deg,var(--glass-strong),var(--glass))!important;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-edge)!important;box-shadow:var(--glass-shadow)!important}
+.iwOverlay,#nexImpOv,.macBack{background:rgba(38,28,20,.34)!important;-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4)}
