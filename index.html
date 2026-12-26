@@ -803,7 +803,7 @@ function selfTest(){progress(3,'Running self-test with a small sample workbook�
  .catch(function(e){progress(0,'✗ Self-test failed: '+e.message)})}
 function openImport(){buildUi();$('nexImpOv').classList.add('open');updateCount()}
 window.openExcelImport=openImport;window.__nexoraImportMatrix=importMatrix;
-function injectButtons(){buildUi();if(!$('nexImportBtn')){var logout=Array.from(document.querySelectorAll('button')).find(function(b){return b.textContent.trim()==='Logout'});
+function injectButtons(){buildUi();if(!$('nexImportBtn')){var logout=Array.from(document.querySelectorAll('button')).find(function(b){return b.textContent.trim()==='Light / Dark'});
   if(logout){var b=document.createElement('button');b.id='nexImportBtn';b.type='button';b.onclick=openImport;logout.parentNode.insertBefore(b,logout);updateCount()}}
  var h=Array.from(document.querySelectorAll('h2,h3')).find(function(x){return x.textContent.trim()==='Inventory'});
  if(h&&!$('nexImportBtnInv')){var b2=document.createElement('button');b2.id='nexImportBtnInv';b2.type='button';b2.textContent='📥 Excel Import';b2.onclick=openImport;h.parentNode.insertBefore(b2,h.nextSibling)}}
