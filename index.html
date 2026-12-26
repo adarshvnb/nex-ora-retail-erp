@@ -503,8 +503,8 @@ var extra=[
 [2016,'Running Shoes','Fashion & Lifestyle','Footwear',199,120,35],[2017,'Cabin Trolley Bag','Fashion & Lifestyle','Luggage',249,150,18],
 [2018,'Fashion Necklace','Fashion & Lifestyle','Jewellery & Accessories',89,40,30],[2019,'Analogue Wall Clock','Fashion & Lifestyle','Watches & Clocks',69,35,28],
 [2020,'Cotton Bedsheet Set','Fashion & Lifestyle','Home Furnishing',129,70,32],[2021,'Football Size 5','Fashion & Lifestyle','Toys & Sports',59,30,44],
-[2022,'Mobile Top-up Card AED 50','Services & Counters','Telephone Cards',50,47,200],[2023,'Passport Photo Service','Services & Counters','Studio',35,10,999],
-[2024,'Loyalty Points Redemption','Services & Counters','Loyalty',10,10,999],[2025,'Gift Wrapping Service','Services & Counters','Other Counter Sales',15,5,999],
+[2022,'Mobile Top-up Card AED 50','Services & Counters','Telephone Cards',50,47,200],[2023,'Passport Photo Service','Services & Counters','Studio',35,10,100],
+[2024,'Loyalty Points Redemption','Services & Counters','Loyalty',10,10,100],[2025,'Gift Wrapping Service','Services & Counters','Other Counter Sales',15,5,100],
 [2026,'Store Cleaning Supplies (Internal)','Internal Use','Shop Consumption',25,18,40]];
 extra.forEach(function(x,i){if(products.some(function(p){return p.sku==='SKU-'+x[0]}))return;products.push({id:101+i,sku:'SKU-'+x[0],barcode:'629100'+x[0]+'01',name:x[1],cat:x[3],mainGroup:x[2],subGroup:x[3],price:x[4],cost:x[5],stock:x[6],reorder:Math.max(5,Math.round(x[6]/4))})});
 })();
