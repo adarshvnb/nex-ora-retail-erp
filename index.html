@@ -301,7 +301,7 @@ var misRenderNav=renderNav;
 renderNav=function(){
  misRenderNav();
  var nav=document.getElementById('nav');if(!nav||!currentUser)return;
- var h='<div class="misSection"><button class="navBtn" onclick="misToggle(\'section\')">&#128202; DASHBOARD &amp; MIS <span class="misChev">'+(misOpen.section?'&#9662;':'&#9656;')+'</span></button>';
+ var h='<div class="misSection"><button class="navBtn" onclick="misToggle(\'section\')">&#128202; MIS <span class="misChev">'+(misOpen.section?'&#9662;':'&#9656;')+'</span></button>';
  if(misOpen.section){
   MIS.forEach(function(g){
    h+='<button class="navBtn misGroup" onclick="misToggle(\''+g[0]+'\')">'+g[0]+' <span class="misChev">'+(misOpen[g[0]]?'&#9662;':'&#9656;')+'</span></button>';
