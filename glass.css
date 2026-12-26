@@ -134,3 +134,25 @@ body.dark button.ghost,body.dark .ghost,body.dark .navBtn{background:rgba(255,25
   border:1px solid rgba(255,255,255,.55);box-shadow:0 30px 70px rgba(90,50,20,.22),inset 0 1px 0 rgba(255,255,255,.7)}
 .nexSplashCard svg{width:min(46vw,220px);height:auto;filter:drop-shadow(0 14px 34px rgba(255,150,60,.55))}
 .nexSplashName{font-size:clamp(38px,7vw,64px);font-weight:800;letter-spacing:.14em;color:var(--text)}
+
+/* v5: readable dropdowns and filter labels/values in both themes.
+   Native option lists are light, so options always get dark text. */
+body{color-scheme:light}
+body.dark{color-scheme:dark}
+select{color:#18222e!important}
+body.dark select{color:#ffffff!important}
+select option,select optgroup{background-color:#ffffff!important;color:#18222e!important}
+select option:checked{background-color:#ffe0b8!important;color:#18222e!important}
+select option:disabled{color:#7a8794!important}
+:root{--muted:#33414f}
+body.dark{--muted:#d7e1ec}
+label,.filters label,.filter label,.toolbar label,.iwWin label,.iwOverlay label,.nexImpWin label{color:var(--text)!important;font-weight:600}
+input,select,textarea{color:var(--text)!important}
+body.dark select{color:#ffffff!important}
+input::placeholder,textarea::placeholder{color:var(--muted)!important;opacity:1}
+.iwWin,.iwOverlay,.nexImpWin{color:var(--text)!important}
+.iwWin input,.iwWin select,.iwWin textarea{background:rgba(255,255,255,.55)!important;color:#18222e!important}
+body.dark .iwWin input,body.dark .iwWin textarea{background:rgba(255,255,255,.16)!important;color:#ffffff!important}
+body.dark .iwWin select{background:rgba(255,255,255,.16)!important;color:#ffffff!important}
+.iwWin select option{background-color:#ffffff!important;color:#18222e!important}
+.muted,.small,small{color:var(--muted)}
