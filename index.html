@@ -592,7 +592,7 @@ function sync(reset){var raw=titleEl.textContent.trim();if(!raw)return;
  renderCrumb()}
 new MutationObserver(function(){sync(false)}).observe(titleEl,{childList:true,characterData:true,subtree:true});
 /* Also make in-page headings such as "Reports - Exception" breadcrumb-clickable. */
-function processHeadings(){document.querySelectorAll('#content h2,#content h3').forEach(function(h){if(h.dataset.crumbDone||h.closest('.raSection')||h.closest('.raHead'))return;var t=h.textContent.trim();if(!/[›]/.test(t)&&!/\s-\s/.test(t))return;var s=segs(t);if(s.length<2)return;h.dataset.crumbDone='1';
+function processHeadings(){document.querySelectorAll('#content h2,#content h3').forEach(function(h){if(h.dataset.crumbDone||h.closest('.raSection')||h.closest('.raHead'))return;var t=h.textContent.trim();if(!/[›]/.test(t)&&!/\s-\s/.test(t))return;var s=segs(t);if(s.length<2||(SECTIONS.indexOf(s[0])<0&&s[0]!=='Reporting & Analytics'))return;h.dataset.crumbDone='1';
  h.innerHTML='<span class="crumb">'+s.map(function(seg,i){return i<s.length-1?'<button type="button" class="crumbBtn" data-seg="'+seg.replace(/"/g,'&quot;')+'">'+seg+'</button><span class="crumbSep"> › </span>':'<span class="crumbCur">'+seg+'</span>'}).join('')+'</span>';
  h.querySelectorAll('.crumbBtn').forEach(function(b){b.onclick=function(){goSegment(b.dataset.seg)}})})}
 var content=document.getElementById('content');if(content){var deb;new MutationObserver(function(){clearTimeout(deb);deb=setTimeout(processHeadings,60)}).observe(content,{childList:true,subtree:true})}
@@ -611,3 +611,5 @@ document.getElementById('content').innerHTML='<div class="raWrap"><div class="ra
 s.innerHTML='<button class="navBtn'+(title.indexOf('Reporting & Analytics')===0?' active':'')+'" onclick="openReporting()">📊 Reporting &amp; Analytics</button>'
 +REPORTING_SECTIONS.map(function(sec){return '<button class="navBtn raSub'+(title==='Reporting & Analytics › '+sec[0]?' active':'')+'" onclick="openReporting(\''+sec[0]+'\')">'+sec[0]+'</button>'}).join('')};renderNav()})();
 </script>
+
+<style>.raSub{margin-left:10px!important;width:calc(100% - 10px)!important;font-size:12px!important;line-height:1.25;white-space:normal}.macBack{margin-right:4px}#pageTitle{flex:1 1 auto;min-width:0}.topbar{flex-wrap:wrap}</style>
