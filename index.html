@@ -329,7 +329,7 @@ body.dark .brand svg{border-radius:22%;padding:4px}
 /* Wrap the X of NEX-ORA so it can turn turquoise in dark mode,
    on both the login wordmark and the sidebar brand. */
 (function(){
- document.querySelectorAll('.loginCard h1,.brand').forEach(function(el){
+ document.querySelectorAll('.loginCard h1,.brand span').forEach(function(el){
   el.childNodes.forEach(function(node){
    if(node.nodeType===3&&node.textContent.indexOf('X')>-1){
     var span=document.createElement('span');
