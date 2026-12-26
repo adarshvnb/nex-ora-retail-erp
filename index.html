@@ -543,13 +543,13 @@ body.dark .raCard{background:linear-gradient(145deg,rgba(70,110,190,.38),rgba(18
 /* Reporting & Analytics: macOS-style animated card-grid landing page. */
 var REPORTING_SECTIONS=[
 ['Dashboards',[['Management','Sales, profit and stock','🧭'],['Branch','Sales vs target','🏬'],['Department','Section performance','🗂️']]],
-['Reports',[['Daily Summary','Day-end totals','🌅'],['Exception','Unusual activity','⚠️'],['Audit','User changes','🕵️']]],
-['Sales Analysis',[['Itemwise','Best and worst sellers','🏆'],['Category','Group comparison','🧺'],['Branch','Store comparison','🏪'],['Hourly','Peak hours','🕐'],['Margin','Profit on sales','💹']]],
+['Reports',[['Daily Summary','Day-end totals','🌅'],['Audit','User changes','🕵️'],['Itemwise','Best and worst sellers','🏆'],['Category','Group comparison','🧺','Sales Analysis'],['Branch','Store comparison','🏪','Sales Analysis'],['Hourly','Peak hours','🕐','Sales Analysis'],['Margin','Profit on sales','💹','Sales Analysis']]],
+
 ['Stock Analysis',[['Ageing','Days in stock','⏳'],['Fast/Slow Moving','Reorder or clear','🐇'],['Shrinkage','Loss and damage','📉']]],
 ['POS',[['Collection','Cash and card totals','💳'],['Cashier','Short or excess','🧑‍💼'],['Counter','Counter sales','🛎️']]]];
 function openReporting(){try{currentModule='Reporting & Analytics'}catch(e){}var t=document.getElementById('pageTitle');if(t)t.textContent='Reporting & Analytics';if(typeof renderNav==='function')renderNav();var d=0;
 document.getElementById('content').innerHTML='<div class="raWrap"><div class="raHead"><h2>Reporting &amp; Analytics</h2><p>Choose a report — dashboards, sales and stock analysis, and POS summaries.</p></div>'
-+REPORTING_SECTIONS.map(function(sec){return '<section class="raSection"><h3>'+sec[0]+'</h3><div class="raGrid">'+sec[1].map(function(c){var click=c[0]==='Itemwise'?'openItemwise()':"openMis('"+sec[0]+"','"+c[0]+"')";return '<button type="button" class="raCard" style="--d:'+(d++)+'" onclick="'+click+'"><span class="raArrow">›</span><span class="raIcon">'+c[2]+'</span><b>'+c[0]+'</b><span>'+c[1]+'</span></button>'}).join('')+'</div></section>'}).join('')+'</div>';window.scrollTo(0,0)}
++REPORTING_SECTIONS.map(function(sec){return '<section class="raSection"><h3>'+sec[0]+'</h3><div class="raGrid">'+sec[1].map(function(c){var click=c[0]==='Itemwise'?'openItemwise()':"openMis('"+(c[3]||sec[0])+"','"+c[0]+"')";return '<button type="button" class="raCard" style="--d:'+(d++)+'" onclick="'+click+'"><span class="raArrow">›</span><span class="raIcon">'+c[2]+'</span><b>'+c[0]+'</b><span>'+c[1]+'</span></button>'}).join('')+'</div></section>'}).join('')+'</div>';window.scrollTo(0,0)}
 (function(){var prev=renderNav;renderNav=function(){prev();var s=document.querySelector('.misSection');if(s)s.innerHTML='<button class="navBtn'+(typeof currentModule!=='undefined'&&currentModule==='Reporting & Analytics'?' active':'')+'" onclick="openReporting()">📊 Reporting &amp; Analytics</button>'};renderNav()})();
 </script>
 
@@ -562,7 +562,7 @@ body.dark .macBack{color:#64d2ff;background:linear-gradient(145deg,rgba(70,110,1
 <script>
 /* Back navigation: clickable breadcrumb heading segments + macOS-style back button on every page. */
 (function(){
-var SECTIONS=['Dashboards','Reports','Sales Analysis','Stock Analysis','POS'];
+var SECTIONS=['Dashboards','Reports','Stock Analysis','POS'];
 var stack=[],suppress=false,titleEl=document.getElementById('pageTitle');if(!titleEl)return;
 var backBtn=document.createElement('button');backBtn.type='button';backBtn.className='macBack';backBtn.innerHTML='‹ Back';backBtn.title='Go back';backBtn.setAttribute('aria-label','Go back');
 titleEl.parentNode.insertBefore(backBtn,titleEl);
@@ -570,11 +570,11 @@ function segs(t){return t.split(/\s*[›>]\s*|\s+-\s+/).map(function(s){return s
 function scrollSection(sec){setTimeout(function(){var hs=document.querySelectorAll('.raSection > h3');for(var i=0;i<hs.length;i++){if(hs[i].textContent.trim().toUpperCase()===sec.toUpperCase()){hs[i].scrollIntoView({behavior:'smooth',block:'start'});return}}},80)}
 function goSegment(seg){suppress=true;
  if(seg==='Reporting & Analytics'){openReporting()}
- else if(SECTIONS.indexOf(seg)>=0){openReporting(seg)}
+ else if(seg==='Sales Analysis'){openReporting('Reports')}else if(SECTIONS.indexOf(seg)>=0){openReporting(seg)}
  else if(typeof openModule==='function'){openModule(seg)}
  setTimeout(function(){suppress=false;sync(true)},350)}
 function reopen(title){var s=segs(title);suppress=true;
- if(SECTIONS.indexOf(s[0])>=0&&s.length>=2){if(s[1]==='Itemwise'){openReporting('Sales Analysis');openItemwise()}else openMis(s[0],s[1])}  else if(s[0]==='Reporting & Analytics'&&s.length===1)openReporting();
+ if((SECTIONS.indexOf(s[0])>=0||s[0]==='Sales Analysis')&&s.length>=2){if(s[1]==='Itemwise'){openReporting('Reports');openItemwise()}else openMis(s[0]==='Reports'&&['Category','Branch','Hourly','Margin'].indexOf(s[1])>=0?'Sales Analysis':s[0],s[1])}  else if(s[0]==='Reporting & Analytics'&&s.length===1)openReporting();
  else if(s[0]==='Reporting & Analytics'&&s.length===1)openReporting();else if(s[0]==='Reporting & Analytics'&&s.length>=3){if(s[2]==='Itemwise'){openReporting();openItemwise()}else openMis(s[1],s[2])}
  else if(s[0]==='Reporting & Analytics'&&s.length===2){openReporting(s[1])}
  else if(typeof openModule==='function')openModule(s[0]);
@@ -606,10 +606,14 @@ sync(false);processHeadings();
 function openReporting(section){try{currentModule='Reporting & Analytics'}catch(e){}var secs=section?REPORTING_SECTIONS.filter(function(s){return s[0]===section}):REPORTING_SECTIONS;if(!secs.length)secs=REPORTING_SECTIONS;
 var t=document.getElementById('pageTitle');if(t)t.textContent=section?'Reporting & Analytics › '+section:'Reporting & Analytics';if(typeof renderNav==='function')renderNav();var d=0;
 document.getElementById('content').innerHTML='<div class="raWrap"><div class="raHead"><h2>'+(section||'Reporting &amp; Analytics')+'</h2><p>'+(section?'Choose a report in '+section+'.':'Choose a report — dashboards, sales and stock analysis, and POS summaries.')+'</p></div>'
-+secs.map(function(sec){return '<section class="raSection"><h3>'+sec[0]+'</h3><div class="raGrid">'+sec[1].map(function(c){var click=c[0]==='Itemwise'?'openItemwise()':"openMis('"+sec[0]+"','"+c[0]+"')";return '<button type="button" class="raCard" style="--d:'+(d++)+'" onclick="'+click+'"><span class="raArrow">›</span><span class="raIcon">'+c[2]+'</span><b>'+c[0]+'</b><span>'+c[1]+'</span></button>'}).join('')+'</div></section>'}).join('')+'</div>';window.scrollTo(0,0)}
++secs.map(function(sec){return '<section class="raSection"><h3>'+sec[0]+'</h3><div class="raGrid">'+sec[1].map(function(c){var click=c[0]==='Itemwise'?'openItemwise()':"openMis('"+(c[3]||sec[0])+"','"+c[0]+"')";return '<button type="button" class="raCard" style="--d:'+(d++)+'" onclick="'+click+'"><span class="raArrow">›</span><span class="raIcon">'+c[2]+'</span><b>'+c[0]+'</b><span>'+c[1]+'</span></button>'}).join('')+'</div></section>'}).join('')+'</div>';window.scrollTo(0,0)}
 (function(){var prev=renderNav;renderNav=function(){prev();var s=document.querySelector('.misSection');if(!s)return;var title=(document.getElementById('pageTitle')||{}).textContent||'';
 s.innerHTML='<button class="navBtn'+(title.indexOf('Reporting & Analytics')===0?' active':'')+'" onclick="openReporting()">📊 Reporting &amp; Analytics</button>'
 +REPORTING_SECTIONS.map(function(sec){return '<button class="navBtn raSub'+(title==='Reporting & Analytics › '+sec[0]?' active':'')+'" onclick="openReporting(\''+sec[0]+'\')">'+sec[0]+'</button>'}).join('')};renderNav()})();
 </script>
 
 <style>.raSub{margin-left:10px!important;width:calc(100% - 10px)!important;font-size:12px!important;line-height:1.25;white-space:normal}.macBack{margin-right:4px}#pageTitle{flex:1 1 auto;min-width:0}.topbar{flex-wrap:wrap}</style>
+
+<script>/* Moved sales-analysis reports now sit under Reports in headings/breadcrumbs. */
+(function(){var prev=openMis;openMis=function(group,leaf){prev(group,leaf);if(group==='Sales Analysis'){var t=document.getElementById('pageTitle');if(t)t.textContent='Reports - '+leaf}}})();
+</script>
