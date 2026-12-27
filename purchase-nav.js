@@ -182,7 +182,7 @@ document.getElementById('gVendorEnter').onclick=vendorEnter;document.getElementB
 ['gTaxType','tDiscPct','tRounding'].forEach(function(id){var e=document.getElementById(id);e.addEventListener('input',totals);e.addEventListener('change',drawRows)});
 Array.prototype.forEach.call(document.querySelectorAll('[data-check]'),function(x){x.addEventListener('change',drawRows)});
 document.getElementById('tDistribute').onclick=function(){var dp=n(document.getElementById('tDiscPct').value);rows.forEach(function(r){r.discPct=dp});document.getElementById('tDiscPct').value=0;drawRows();say('Discount '+dp+'% distributed to all item rows.')}}
-window.openGrnNew=render;
+window.openGrnNew=render;if(location.hash==='#grn-new')setTimeout(render,400);window.addEventListener('hashchange',function(){if(location.hash==='#grn-new')render()});
 document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(!b)return;var label=(b.getAttribute('aria-label')||'')+' '+(b.textContent||'');if(b.id==='purExisting'||(b.classList.contains('purchaseSub')&&/\bGRN\b/.test(label))){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();setTimeout(render,0)}},true);
 var origOpen=window.openPurchasePage;if(typeof origOpen==='function'){window.openPurchasePage=function(id){if(id==='grn'){render();return}return origOpen(id)}}
 })();
