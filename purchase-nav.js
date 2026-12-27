@@ -55,7 +55,7 @@ function expandOnly(sub){open=true;if(sub)openSub=sub;apply();var h=document.que
 function crumbHtml(item){var parent=item.parent||'';return '<nav class="purCrumb" aria-label="Breadcrumb"><button type="button" id="purBack">\u2039 Back</button><button type="button" id="purCrumbPurchase">Purchase</button>'+(parent?'<span>/</span><button type="button" id="purCrumbParent">'+esc(parent)+'</button>':'')+'<span>/</span><b>'+esc(item.label)+'</b></nav>';}
 function bindCrumb(item){var back=document.getElementById('purBack');if(back)back.onclick=function(){current='';if(typeof window.openModule==='function')window.openModule('Dashboard');};var p=document.getElementById('purCrumbPurchase');if(p)p.onclick=function(){expandOnly(item.parent?item.parent.toLowerCase():'');};var par=document.getElementById('purCrumbParent');if(par)par.onclick=function(){expandOnly(item.parent.toLowerCase());};}
 function openGrn(){current='grn';open=true;openSub='receipt';var item=findItem('grn');
-if(typeof window.openModule==='function')window.openModule('Purchase');
+/*do not re-render Purchase first: it overwrote/blocked GRN*/
 var title=document.getElementById('pageTitle');if(title)title.textContent='Purchase \u00B7 Receipt \u00B7 GRN';
 var content=document.getElementById('content');
 if(typeof window.openGrnNew==='function')window.openGrnNew();return;if(content){var d=document.createElement('div');d.className='purPage';d.innerHTML=crumbHtml(item)+'<p class="purNote" style="margin:0 0 12px">GRN - existing goods receiving / list (Purchase module, LPOs and GRN status).</p>';content.insertBefore(d,content.firstChild);bindCrumb(item);}
@@ -79,7 +79,7 @@ content.innerHTML='<div class="purPage">'+crumbHtml(item)
 +'</tbody></table></div><p class="purNote">Sample data shown for the demo'+(id==='order'?' - mapped from existing LPO records where available.':id==='receipt'?' - mapped from existing LPO records as GRNs where available.':id==='grv'?' - Goods Return Vouchers against received GRNs.':'.')+'</p></section></div>';
 bindCrumb(item);
 var ex=document.getElementById('purExisting');if(ex)ex.onclick=function(){openPage('grn');};
-document.getElementById('purNew').onclick=function(){if(id==='order'){if(typeof window.openModule==='function')window.openModule('Purchase');return;}if(id==='receipt'){openPage('grn');return;}
+document.getElementById('purNew').onclick=function(){if(id==='order'){/*do not re-render Purchase first: it overwrote/blocked GRN*/return;}if(id==='receipt'){openPage('grn');return;}
 var ref={quotation:'PQ-',return:'PR-',grv:'GRV-',expense:'PE-'}[id]+Math.floor(1000+Math.random()*9000);var tr=document.createElement('tr');
 tr.innerHTML='<td>'+ref+'</td><td>New supplier</td><td>'+(id==='grv'?'GRN-2401 / LPO-502':'27 Dec 2026')+'</td><td>'+(id==='grv'?'To be confirmed':'-')+'</td><td>'+aed(0)+'</td><td><span class="purPill">Draft</span></td>';
 var body=document.getElementById('purBody');body.insertBefore(tr,body.firstChild);};
@@ -182,7 +182,7 @@ document.getElementById('gVendorEnter').onclick=vendorEnter;document.getElementB
 ['gTaxType','tDiscPct','tRounding'].forEach(function(id){var e=document.getElementById(id);e.addEventListener('input',totals);e.addEventListener('change',drawRows)});
 Array.prototype.forEach.call(document.querySelectorAll('[data-check]'),function(x){x.addEventListener('change',drawRows)});
 document.getElementById('tDistribute').onclick=function(){var dp=n(document.getElementById('tDiscPct').value);rows.forEach(function(r){r.discPct=dp});document.getElementById('tDiscPct').value=0;drawRows();say('Discount '+dp+'% distributed to all item rows.')}}
-window.openGrnNew=render;if(location.hash==='#grn-new')setTimeout(render,400);window.addEventListener('hashchange',function(){if(location.hash==='#grn-new')render()});
-document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(!b)return;var label=(b.getAttribute('aria-label')||'')+' '+(b.textContent||'');if(b.id==='purExisting'||(b.classList.contains('purchaseSub')&&/\bGRN\b/.test(label))){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();setTimeout(render,0)}},true);
+window.openGrnNew=function(){var go=function(){try{render()}catch(e){var c=document.getElementById('content');if(c&&!c.querySelector('.grnNewWrap'))c.innerHTML='<div class="grnNewWrap"><h2>GRN NEW</h2><p>Purchase \u203a Receipt \u203a GRN \u00b7 Goods Received Note</p></div>';}var pt=document.getElementById('pageTitle');if(pt)pt.textContent='Purchase';};go();setTimeout(function(){var c=document.getElementById('content');if(c&&!c.querySelector('.grnNewWrap'))go()},120);setTimeout(function(){var c=document.getElementById('content');if(c&&!c.querySelector('.grnNewWrap'))go()},500)};if(location.hash==='#grn-new')setTimeout(function(){window.openGrnNew()},400);window.addEventListener('hashchange',function(){if(location.hash==='#grn-new')render()});
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(!b)return;var label=(b.getAttribute('aria-label')||'')+' '+(b.textContent||'');if(b.id==='purExisting'||(b.classList.contains('purchaseSub')&&/\bGRN\b/.test(label))){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();window.openGrnNew()}},true);
 var origOpen=window.openPurchasePage;if(typeof origOpen==='function'){window.openPurchasePage=function(id){if(id==='grn'){render();return}return origOpen(id)}}
 })();
