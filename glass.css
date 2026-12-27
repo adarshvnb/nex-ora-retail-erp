@@ -207,3 +207,16 @@ html,body{overflow-x:hidden!important}
 .grnBottom,.grnCols{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))!important;gap:10px!important;width:100%!important}
 .grnTotals{width:100%!important;max-width:100%!important}
 @media(max-width:780px){.main{padding:14px 10px!important}.grnWin,.grnNewWrap{padding:8px!important}.grnGrid{grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr))!important}.grnTable{font-size:11px!important}.grnTable th,.grnTable td{padding:3px 2px!important}.themeIconBtn{width:34px!important;height:34px!important;min-width:34px}}
+.grnWrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important}
+.grnTbl{width:100%!important;min-width:920px!important;table-layout:auto!important;border-collapse:collapse!important;font-size:12px!important}
+.grnTbl th,.grnTbl td{padding:4px 3px!important;white-space:nowrap!important}
+.grnTbl input,.grnTbl select{width:100%!important;min-width:52px!important;padding:4px 3px!important;font-size:12px!important}
+.grnTbl td:first-child input,.grnTbl th:first-child{min-width:34px!important}
+.grnFoot{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))!important;gap:10px!important;width:100%!important}
+.grnChecks,.grnPanel,.grnSearch{display:flex!important;flex-wrap:wrap!important;gap:8px!important;width:100%!important;max-width:100%!important}
+.grnChecks label{flex:1 1 150px!important}
+.grnSearch input{flex:1 1 180px!important;width:auto!important}
+.grnPanel>*{flex:1 1 180px!important}
+.topbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important}
+@media(max-width:1100px){.grnTbl{min-width:820px!important}}
+@media(max-width:780px){.grnTbl{min-width:760px!important}}
