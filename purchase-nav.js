@@ -58,7 +58,7 @@ function openGrn(){current='grn';open=true;openSub='receipt';var item=findItem('
 if(typeof window.openModule==='function')window.openModule('Purchase');
 var title=document.getElementById('pageTitle');if(title)title.textContent='Purchase \u00B7 Receipt \u00B7 GRN';
 var content=document.getElementById('content');
-render();return;if(content){var d=document.createElement('div');d.className='purPage';d.innerHTML=crumbHtml(item)+'<p class="purNote" style="margin:0 0 12px">GRN - existing goods receiving / list (Purchase module, LPOs and GRN status).</p>';content.insertBefore(d,content.firstChild);bindCrumb(item);}
+if(typeof window.openGrnNew==='function')window.openGrnNew();return;if(content){var d=document.createElement('div');d.className='purPage';d.innerHTML=crumbHtml(item)+'<p class="purNote" style="margin:0 0 12px">GRN - existing goods receiving / list (Purchase module, LPOs and GRN status).</p>';content.insertBefore(d,content.firstChild);bindCrumb(item);}
 apply();}
 function openPage(id){if(id==='grn'){openGrn();return;}
 current=id;open=true;if(id==='grv')openSub='return';
