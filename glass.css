@@ -220,3 +220,5 @@ html,body{overflow-x:hidden!important}
 .topbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important}
 @media(max-width:1100px){.grnTbl{min-width:820px!important}}
 @media(max-width:780px){.grnTbl{min-width:760px!important}}
+.topbar{flex-wrap:nowrap!important}.topbar h1{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}.grnWin button,.grnNewWrap button{min-height:30px!important;height:auto!important;border-radius:10px!important}
+@media(max-width:780px){.topbar>span{display:none!important}.topbar h1{font-size:20px!important}.themeIconBtn{margin-right:6px}}
