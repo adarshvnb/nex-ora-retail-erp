@@ -173,3 +173,8 @@ body h1,body h2,body h3,body .brand,body .sideFoot,body label{color:#14202c}
 body.dark h1,body.dark h2,body.dark h3,body.dark .brand,body.dark .sideFoot,body.dark label{color:#ffffff}
 .sideFoot button[aria-pressed="true"]::after{content:" \2600"}
 .sideFoot button[aria-pressed="false"]::after{content:" \263E"}
+/* v7: sidebar footer (signed-in info + Light/Dark) stays fixed at bottom while nav scrolls */
+.sidebar{overflow-y:auto!important;overflow-x:hidden!important}
+.sideFoot{position:sticky!important;bottom:-22px;z-index:30;margin:auto -16px -22px!important;padding:14px 16px 22px!important;background:rgba(255,251,244,.94);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
+body.dark .sideFoot{background:rgba(20,26,34,.94)}
+@media(max-width:780px){.sideFoot{display:block!important;margin:auto -8px -22px!important;padding:10px 6px 14px!important}.sideFoot .who{display:none!important}.sideFoot button{font-size:11px!important;padding:8px 2px!important;width:100%}}
