@@ -178,3 +178,32 @@ body.dark h1,body.dark h2,body.dark h3,body.dark .brand,body.dark .sideFoot,body
 .sideFoot{position:sticky!important;bottom:-22px;z-index:30;margin:auto -16px -22px!important;padding:14px 16px 22px!important;background:rgba(255,251,244,.94);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
 body.dark .sideFoot{background:rgba(20,26,34,.94)}
 @media(max-width:780px){.sideFoot{display:block!important;margin:auto -8px -22px!important;padding:10px 6px 14px!important}.sideFoot .who{display:none!important}.sideFoot button{font-size:11px!important;padding:8px 2px!important;width:100%}}
+
+/* v8: theme icon beside Sign Out (top), GRN NEW truly fits content width */
+html,body{overflow-x:hidden!important}
+.main,#content{min-width:0!important;max-width:100%!important}
+#content{overflow-x:hidden!important}
+.sideFoot button{display:none!important}
+.themeIconBtn{display:inline-flex!important;align-items:center;justify-content:center;width:38px!important;height:38px!important;min-width:38px;padding:0!important;margin-right:8px;border-radius:50%!important;font-size:18px!important;line-height:1;vertical-align:middle}
+.themeIconBtn::after{content:none!important}
+.grnWin,.grnNewWrap{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:12px!important;overflow:hidden!important}
+.grnWin *,.grnNewWrap *{box-sizing:border-box!important;min-width:0!important}
+.grnWin h2,.grnNewWrap h2{font-size:20px!important;margin:0!important}
+.grnHead,.grnTools,.grnVendor,.grnAdd,.grnCardHead{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;width:100%!important;max-width:100%!important}
+.grnHead{justify-content:space-between!important}
+.grnTools>*{flex:0 1 auto!important}
+.grnVendor input,.grnAdd input,.grnAdd select{flex:1 1 140px!important;width:auto!important}
+.grnGrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))!important;gap:8px!important;width:100%!important}
+.grnGrid2{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))!important;gap:8px!important}
+.grnFld{display:flex!important;flex-direction:column!important;gap:3px!important;font-size:12px!important}
+.grnWin input,.grnWin select,.grnWin textarea,.grnNewWrap input,.grnNewWrap select,.grnNewWrap textarea{width:100%!important;max-width:100%!important;padding:6px 7px!important;font-size:13px!important}
+.grnVendor input,.grnAdd input,.grnAdd select{width:auto!important}
+.grnWin button,.grnNewWrap button{padding:6px 10px!important;font-size:13px!important;white-space:nowrap}
+.grnCard{width:100%!important;max-width:100%!important;padding:10px!important;margin:0 0 10px!important;overflow:hidden!important}
+.grnTableWrap{width:100%!important;max-width:100%!important;overflow:hidden!important}
+.grnTable{width:100%!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;font-size:12px!important}
+.grnTable th,.grnTable td{padding:4px 3px!important;overflow:hidden!important;overflow-wrap:anywhere!important;vertical-align:middle!important}
+.grnTable input,.grnTable select{padding:4px 3px!important;font-size:12px!important}
+.grnBottom,.grnCols{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))!important;gap:10px!important;width:100%!important}
+.grnTotals{width:100%!important;max-width:100%!important}
+@media(max-width:780px){.main{padding:14px 10px!important}.grnWin,.grnNewWrap{padding:8px!important}.grnGrid{grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr))!important}.grnTable{font-size:11px!important}.grnTable th,.grnTable td{padding:3px 2px!important}.themeIconBtn{width:34px!important;height:34px!important;min-width:34px}}
