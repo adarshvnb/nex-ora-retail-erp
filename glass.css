@@ -238,3 +238,9 @@ body.dark .grnTbl thead th{background:rgba(24,32,44,.96)!important}
 .grnFoot{flex:0 0 auto!important;max-height:34dvh!important;overflow:auto!important;margin:0!important}
 .grnPanel{position:absolute!important;z-index:40!important;max-width:min(520px,92vw)!important}
 @media(max-width:780px){.grnWin,.grnNewWrap{height:calc(100dvh - 92px)!important;max-height:calc(100dvh - 92px)!important}.grnWrap{min-height:140px!important}.grnFoot{max-height:30dvh!important}}
+/* v11 compact: single-row toolbar/checks/entry, items visible */
+.topbar>*{flex:0 0 auto!important}.topbar h1{flex:1 1 auto!important;min-width:0!important}
+.grnTools,.grnChecks,.grnSearch{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;padding-bottom:4px!important}
+.grnTools>*,.grnChecks label{flex:0 0 auto!important}
+.grnPanel{position:static!important;max-height:64px!important;overflow:auto!important;font-size:12px!important}
+@media(max-width:900px){.grnGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.grnFld{font-size:11px!important}.grnFoot{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
