@@ -222,3 +222,19 @@ html,body{overflow-x:hidden!important}
 @media(max-width:780px){.grnTbl{min-width:760px!important}}
 .topbar{flex-wrap:nowrap!important}.topbar h1{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}.grnWin button,.grnNewWrap button{min-height:30px!important;height:auto!important;border-radius:10px!important}
 @media(max-width:780px){.topbar>span{display:none!important}.topbar h1{font-size:20px!important}.themeIconBtn{margin-right:6px}}
+
+/* v10: no signed-in sidebar footer at all; GRN fills screen: actions/header/entry, items grid middle, footer totals */
+.sideFoot,.who{display:none!important;position:static!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+.sidebar{padding-bottom:16px!important}
+.grnWin,.grnNewWrap{display:flex!important;flex-direction:column!important;height:calc(100dvh - 104px)!important;max-height:calc(100dvh - 104px)!important;overflow:hidden!important;gap:8px!important}
+.grnWin>*{flex:0 0 auto!important}
+.grnCrumb{font-size:12px!important;margin:0!important}
+.grnHead{margin:0!important}.grnTools{margin:0!important}
+.grnGrid{grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr))!important}
+.grnWin input,.grnWin select{height:30px!important}
+.grnWrap{flex:1 1 auto!important;min-height:170px!important;overflow:auto!important;border-radius:12px}
+.grnTbl thead th{position:sticky!important;top:0!important;z-index:3;background:rgba(240,244,248,.96)!important}
+body.dark .grnTbl thead th{background:rgba(24,32,44,.96)!important}
+.grnFoot{flex:0 0 auto!important;max-height:34dvh!important;overflow:auto!important;margin:0!important}
+.grnPanel{position:absolute!important;z-index:40!important;max-width:min(520px,92vw)!important}
+@media(max-width:780px){.grnWin,.grnNewWrap{height:calc(100dvh - 92px)!important;max-height:calc(100dvh - 92px)!important}.grnWrap{min-height:140px!important}.grnFoot{max-height:30dvh!important}}
