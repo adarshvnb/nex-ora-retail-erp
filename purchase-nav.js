@@ -192,3 +192,5 @@ var origOpen=window.openPurchasePage;if(typeof origOpen==='function'){window.ope
 
 /* GRN defaults: Doc Type GR, Location empty */
 (function(){function fix(){var f=document.querySelectorAll('.grnFld');for(var i=0;i<f.length;i++){var s=f[i].querySelector('span'),el=f[i].querySelector('input,select');if(!s||!el)continue;var t=(s.textContent||'').trim();if(t==='Doc Type')el.value='GR';if(t==='Location'&&!el._locEmpty){el._locEmpty=1;if(el.tagName==='SELECT'){var o=document.createElement('option');o.value='';o.textContent='';el.insertBefore(o,el.firstChild)}el.value=''}}}setInterval(fix,600);fix()})();
+
+(function(){function f(){var e=document.getElementById('gLoc');if(e&&!e._e){e._e=1;var o=document.createElement('option');o.value='';o.textContent='';e.insertBefore(o,e.firstChild);e.value=''}}setInterval(f,500);f()})();
