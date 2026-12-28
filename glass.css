@@ -268,3 +268,5 @@ body.dark :is(.grnWin,.grnNewWrap) :is(th,thead th){background:rgba(255,166,77,.
 body.dark :is(.grnWin,.grnNewWrap) td{background:rgba(255,255,255,.05)!important;color:#f4f7fb!important;border-color:rgba(255,255,255,.22)!important}
 :is(.grnWin,.grnNewWrap) :is(input,select,textarea):focus-visible{outline:2px solid #f97316!important;outline-offset:1px}
 :is(.grnWin,.grnNewWrap) :is(input,select,textarea):disabled{opacity:.75!important}
+body:not(.dark) :is(.grnWin,.grnNewWrap) button{color:#14202c!important}
+body.dark :is(.grnWin,.grnNewWrap) button{color:#f4f7fb!important;background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.35)!important}
