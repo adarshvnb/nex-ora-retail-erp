@@ -120,5 +120,5 @@ document.getElementById('vo-t-reverse').onclick=function(){items=[];drawItems();
 document.getElementById('vo-t-print').onclick=function(){window.print()};
 document.getElementById('vo-back-grn').onclick=function(){renderGrnList(content)};
 drawItems();setTimeout(function(){var b=document.getElementById('vo-barcode');if(b)b.focus()},50)}
-window.__nexOraOpenGrnList=function(){var title=document.getElementById('pageTitle');if(title)title.textContent='GRN';var crumb=document.getElementById('crumb');if(crumb)crumb.textContent='Purchase \u203A Receipt \u203A GRN';var content=document.getElementById('content');if(content)renderGrnList(content)};
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.purchaseSub'):null;if(b&&/GRN/.test(b.textContent)&&!/GRV/.test(b.textContent)){e.preventDefault();e.stopImmediatePropagation();window.__nexOraOpenGrnList()}},true);window.__nexOraOpenGrnList=function(){var title=document.getElementById('pageTitle');if(title)title.textContent='GRN';var crumb=document.getElementById('crumb');if(crumb)crumb.textContent='Purchase \u203A Receipt \u203A GRN';var content=document.getElementById('content');if(content)renderGrnList(content)};
 })();
