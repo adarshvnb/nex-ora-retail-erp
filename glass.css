@@ -246,3 +246,25 @@ body.dark .grnTbl thead th{background:rgba(24,32,44,.96)!important}
 @media(max-width:900px){.grnGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.grnFld{font-size:11px!important}.grnFoot{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .topbar{width:100%!important;max-width:100%!important;box-sizing:border-box!important}.topbar button{flex:0 0 auto!important}
 @media(max-width:780px){.topbar h1{font-size:18px!important}.topbar{padding:8px 10px!important;gap:6px!important}}
+
+/* v12 GRN contrast: explicit colours (not theme vars, which GRN may set to white) so no label/word is white-on-white in light, and dark stays readable. Covers labels, inputs, checkboxes/radios and tables. */
+body:not(.dark) :is(.grnWin,.grnNewWrap){color-scheme:light;color:#14202c!important;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,248,240,.92))!important}
+body:not(.dark) :is(.grnWin,.grnNewWrap) :is(label,span:not(button *),div:not(button *),p,small,strong,b,em,li,legend,caption,h1,h2,h3,h4,h5,h6,td,th){color:#14202c!important}
+body:not(.dark) :is(.grnWin,.grnNewWrap) :is(input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),select,textarea){background:rgba(255,255,255,.94)!important;color:#0f1c28!important;-webkit-text-fill-color:#0f1c28!important;border:1px solid #7d95ab!important;caret-color:#0f1c28!important;opacity:1!important}
+body:not(.dark) :is(.grnWin,.grnNewWrap) :is(input,textarea)::placeholder{color:#4c6276!important;opacity:1!important}
+body:not(.dark) :is(.grnWin,.grnNewWrap) option{background:#fff!important;color:#14202c!important}
+body:not(.dark) :is(.grnWin,.grnNewWrap) :is(input[type=checkbox],input[type=radio]){accent-color:#b45309!important;opacity:1!important;filter:none!important;outline:1px solid #7d95ab;outline-offset:1px}
+body:not(.dark) :is(.grnWin,.grnNewWrap) table{background:rgba(255,255,255,.82)!important;color:#14202c!important;border-color:#b9c9d8!important}
+body:not(.dark) :is(.grnWin,.grnNewWrap) :is(th,thead th){background:#fde8d7!important;color:#14202c!important;border-color:#b9c9d8!important}
+body:not(.dark) :is(.grnWin,.grnNewWrap) td{background:rgba(255,255,255,.6)!important;color:#14202c!important;border-color:#c9d6e2!important}
+body.dark :is(.grnWin,.grnNewWrap){color-scheme:dark;color:#f4f7fb!important;background:linear-gradient(160deg,rgba(24,38,54,.96),rgba(16,27,40,.94))!important}
+body.dark :is(.grnWin,.grnNewWrap) :is(label,span:not(button *),div:not(button *),p,small,strong,b,em,li,legend,caption,h1,h2,h3,h4,h5,h6,td,th){color:#f4f7fb!important}
+body.dark :is(.grnWin,.grnNewWrap) :is(input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),select,textarea){background:rgba(13,24,36,.94)!important;color:#f4f7fb!important;-webkit-text-fill-color:#f4f7fb!important;border:1px solid #647e95!important;caret-color:#fff!important;opacity:1!important}
+body.dark :is(.grnWin,.grnNewWrap) :is(input,textarea)::placeholder{color:#c2d2e0!important;opacity:1!important}
+body.dark :is(.grnWin,.grnNewWrap) option{background:#162636!important;color:#f4f7fb!important}
+body.dark :is(.grnWin,.grnNewWrap) :is(input[type=checkbox],input[type=radio]){accent-color:#ff9a3c!important;opacity:1!important;filter:none!important;outline:1px solid #8aa4ba;outline-offset:1px}
+body.dark :is(.grnWin,.grnNewWrap) table{background:rgba(13,24,36,.82)!important;color:#f4f7fb!important;border-color:rgba(255,255,255,.28)!important}
+body.dark :is(.grnWin,.grnNewWrap) :is(th,thead th){background:rgba(255,166,77,.3)!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important}
+body.dark :is(.grnWin,.grnNewWrap) td{background:rgba(255,255,255,.05)!important;color:#f4f7fb!important;border-color:rgba(255,255,255,.22)!important}
+:is(.grnWin,.grnNewWrap) :is(input,select,textarea):focus-visible{outline:2px solid #f97316!important;outline-offset:1px}
+:is(.grnWin,.grnNewWrap) :is(input,select,textarea):disabled{opacity:.75!important}
