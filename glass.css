@@ -289,3 +289,25 @@ body:not(.dark) :is([role="toolbar"],[class*="toolbar" i]) button:disabled{color
 body:not(.dark) [role="toolbar"] button,body:not(.dark) [class*="toolbar" i] button,body:not(.dark) .grnTools button,body:not(.dark) .topbar button{background:#ffffff!important;background-color:#ffffff!important;background-image:none!important;color:#13283d!important;border:1px solid #a9bfd2!important;opacity:1!important}
 body:not(.dark) [role="toolbar"] button *,body:not(.dark) .grnTools button *{color:#13283d!important;opacity:1!important}
 body:not(.dark) .grnTools button[class*="danger" i],body:not(.dark) .grnTools button[class*="delete" i],body:not(.dark) [role="toolbar"] button[aria-label*="Delete" i]{background:#fff1f2!important;color:#b91c1c!important;border:1px solid #e11d48!important;opacity:1!important}
+
+/* v15 GRN: compact checkbox row (smaller columns, small square tick + text beside) and one-row footer: Narration left, then Gross Disc% Distribute-disc DiscAmt Taxable TaxAmt Rounding NetAmount pills. Rounding is manual entry only (default 0, never auto-filled). */
+.grnChecks{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important;gap:5px!important;padding:6px 8px!important;overflow:visible!important}
+.grnChecks label{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;min-height:26px!important;padding:4px 7px!important;border-radius:8px!important;font-size:11.5px!important;line-height:1.15!important;white-space:normal!important;cursor:pointer}
+.grnChecks input[type=checkbox],.grnDistCheck input[type=checkbox]{appearance:none!important;-webkit-appearance:none!important;flex:0 0 auto!important;width:14px!important;height:14px!important;min-width:14px!important;margin:0!important;padding:0!important;border:1.5px solid #b45309!important;border-radius:3px!important;background:#fff!important;position:relative!important;cursor:pointer}
+.grnChecks input[type=checkbox]:checked,.grnDistCheck input[type=checkbox]:checked{background:#f97316!important;border-color:#f97316!important}
+.grnChecks input[type=checkbox]:checked::after,.grnDistCheck input[type=checkbox]:checked::after{content:'';position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.grnFoot{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:8px!important;overflow-x:auto!important;padding:8px!important}
+.grnFoot>.fld{flex:0 0 230px!important;min-width:190px!important}
+.grnFoot>.fld textarea{height:52px!important;min-height:52px!important;resize:vertical!important}
+.grnFoot .grnStatus{display:none!important}
+.grnTotals{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:6px!important;flex:1 1 auto!important;min-width:0!important}
+.grnTotals>span{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important;flex:1 1 0!important;min-width:74px!important;padding:6px 9px!important;border:1px solid rgba(180,83,9,.35)!important;border-radius:14px!important;background:rgba(255,247,237,.9)!important;font-size:11px!important;line-height:1.15!important;white-space:nowrap!important}
+.grnTotals>span b{font-size:13px!important}
+.grnTotals>span.grand{flex:1.25 1 0!important;background:#ffedd5!important}
+.grnTotals label{display:flex!important;flex-direction:row!important;align-items:center!important;gap:5px!important;font-size:11px!important}
+.grnTotals input[type=number]{width:62px!important;min-width:0!important;padding:3px 5px!important;border-radius:8px!important;font-size:12px!important}
+.grnTotals #tDistribute{display:none!important}
+.grnDistCheck{display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;font-size:11.5px!important;cursor:pointer;white-space:normal!important}
+body.dark .grnTotals>span{background:#162636!important;border-color:rgba(255,154,60,.45)!important;color:#f4f7fb!important}
+body.dark .grnTotals>span.grand{background:#2a2118!important}
+@media(max-width:900px){.grnFoot>.fld{flex-basis:170px!important}.grnTotals>span{min-width:68px!important;padding:5px 7px!important}}
