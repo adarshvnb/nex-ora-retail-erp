@@ -312,3 +312,16 @@ body.dark .grnTotals>span{background:#162636!important;border-color:rgba(255,154
 body.dark .grnTotals>span.grand{background:#2a2118!important}
 @media(max-width:900px){.grnFoot>.fld{flex-basis:170px!important}.grnTotals>span{min-width:68px!important;padding:5px 7px!important}}
 .grnFoot>div:first-child{flex:0 0 230px!important;min-width:190px!important}.grnFoot>div:first-child textarea{height:52px!important;min-height:52px!important;width:100%!important}.grnTotals .grnPill>span{font-size:11px!important}.grnTotals .grnPill.grand{background:#ffedd5!important}
+
+/* v16 visual fix: beat earlier .grnIn input/footer grid rules. */
+#content .grnChecks{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;gap:5px!important}
+#content .grnChecks label{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;min-height:26px!important;padding:4px 7px!important;font-size:11.5px!important}
+#content .grnChecks label input[type=checkbox],#content .grnDistCheck input[type=checkbox]{appearance:none!important;-webkit-appearance:none!important;width:14px!important;height:14px!important;min-width:14px!important;max-width:14px!important;flex:0 0 14px!important;margin:0!important;padding:0!important;border:1.5px solid #b45309!important;border-radius:3px!important;background:#fff!important;position:relative!important}
+#content .grnChecks label input[type=checkbox]:checked,#content .grnDistCheck input[type=checkbox]:checked{background:#f97316!important;border-color:#f97316!important}
+#content .grnFoot{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:8px!important;overflow-x:auto!important}
+#content .grnFoot>div:first-child{flex:0 0 200px!important;min-width:160px!important}
+#content .grnTotals{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:6px!important;flex:1 1 auto!important;min-width:0!important;grid-template-columns:none!important}
+#content .grnTotals>span{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important;flex:1 1 0!important;min-width:64px!important;padding:6px 8px!important;border-radius:14px!important;white-space:nowrap!important}
+#content .grnTotals input[type=number]{width:56px!important;max-width:56px!important;padding:3px 5px!important}
+#content .grnTotals #tDistribute{display:none!important}
+@media(max-width:900px){#content .grnFoot>div:first-child{flex-basis:140px!important;min-width:120px!important}#content .grnTotals>span{min-width:58px!important;padding:5px 6px!important;font-size:10.5px!important}}
