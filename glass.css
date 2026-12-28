@@ -311,3 +311,4 @@ body:not(.dark) .grnTools button[class*="danger" i],body:not(.dark) .grnTools bu
 body.dark .grnTotals>span{background:#162636!important;border-color:rgba(255,154,60,.45)!important;color:#f4f7fb!important}
 body.dark .grnTotals>span.grand{background:#2a2118!important}
 @media(max-width:900px){.grnFoot>.fld{flex-basis:170px!important}.grnTotals>span{min-width:68px!important;padding:5px 7px!important}}
+.grnFoot>div:first-child{flex:0 0 230px!important;min-width:190px!important}.grnFoot>div:first-child textarea{height:52px!important;min-height:52px!important;width:100%!important}.grnTotals .grnPill>span{font-size:11px!important}.grnTotals .grnPill.grand{background:#ffedd5!important}
