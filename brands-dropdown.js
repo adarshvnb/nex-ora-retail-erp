@@ -1,4 +1,4 @@
-/* NEX-ORA searchable Brand dropdown: brands-list.txt merged with imported/existing brands, de-duplicated. Excel Import UI removed. */
+/* NEX-ORA searchable Brand dropdown: brands-list.txt?v=20261228b merged with imported/existing brands, de-duplicated. Excel Import UI removed. */
 (function(){'use strict';
 var FILE=[],BRANDS=[],SEEN={},invBrand='',lastSig='',timer=null;
 function norm(s){return String(s==null?'':s).trim().replace(/\s+/g,' ');}
@@ -127,7 +127,7 @@ function start(){
   else{var sel=document.getElementById('iw_brand');if(sel&&(!sel.dataset.nexEnhanced||sel.options.length!==BRANDS.length+1))schedule();}
  }).observe(document.documentElement,{childList:true,subtree:true});
  setInterval(tick,3000);
- fetch(new URL('brands-list.txt',window.location.href),{cache:'no-cache'})
+ fetch(new URL('brands-list.txt?v=20261228b',window.location.href),{cache:'no-cache'})
   .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
   .then(function(t){FILE=t.split(/[,\n\r;]+/).map(function(s){return norm(s.replace(/^["']|["']$/g,''));}).filter(Boolean);window.NEX_ORA_FILE_BRAND_COUNT=FILE.length;lastSig='';tick();})
   .catch(function(){});
