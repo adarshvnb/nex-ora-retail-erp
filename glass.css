@@ -270,3 +270,9 @@ body.dark :is(.grnWin,.grnNewWrap) td{background:rgba(255,255,255,.05)!important
 :is(.grnWin,.grnNewWrap) :is(input,select,textarea):disabled{opacity:.75!important}
 body:not(.dark) :is(.grnWin,.grnNewWrap) button{color:#14202c!important}
 body.dark :is(.grnWin,.grnNewWrap) button{color:#f4f7fb!important;background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.35)!important}
+
+/* v13 dark only: GRN checkbox row — boxes were light peach with white words in dark mode. Dark box, white words. Light mode untouched. */
+body.dark :is(.grnWin,.grnNewWrap) .grnChecks,body.dark .grnChecks{background:#101f2e!important;background-color:#101f2e!important;color:#f4f7fb!important}
+body.dark :is(.grnWin,.grnNewWrap) .grnChecks label,body.dark .grnChecks label,body.dark :is(.grnWin,.grnNewWrap) label:has(input[type="checkbox"]),body.dark label.iwCheck{background:#162636!important;background-color:#162636!important;background-image:none!important;color:#ffffff!important;border:1px solid #35506b!important;opacity:1!important}
+body.dark :is(.grnWin,.grnNewWrap) .grnChecks label *,body.dark .grnChecks label *,body.dark label.iwCheck *{background:transparent!important;background-color:transparent!important;color:#ffffff!important;opacity:1!important}
+body.dark :is(.grnWin,.grnNewWrap) .grnChecks input[type="checkbox"],body.dark .grnChecks input[type="checkbox"],body.dark label.iwCheck input[type="checkbox"]{accent-color:#ff9a3c!important;color-scheme:dark!important;opacity:1!important}
